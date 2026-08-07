@@ -18,7 +18,7 @@
   --alert:#D0342C; --ok:#0E7A69; --slot:26px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;overflow-x:hidden}
 body{background:var(--paper);color:var(--ink);
   font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
@@ -102,7 +102,7 @@ body.in-app #app{display:block}
   border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
 .fmt::after{content:"▾";position:absolute;right:8px;top:50%;transform:translateY(-50%);
   font-size:9px;color:var(--ink-3);pointer-events:none}
-@media(max-width:900px){.topstats{gap:10px}.topact .hide-s{display:none}}
+@media(max-width:900px){.topstats{gap:10px}}
 @media(max-width:640px){
   .topbar{padding:4px 10px}
   .topact{order:3;flex:1 1 100%;justify-content:flex-end}
@@ -113,7 +113,7 @@ body.in-app #app{display:block}
 .cols{max-width:1440px;margin:0 auto;padding:16px 18px 60px;
   display:grid;grid-template-columns:1fr 430px;gap:20px;align-items:start}
 @media(max-width:1100px){.cols{grid-template-columns:1fr;padding:12px 12px 96px}}
-.panel{background:var(--card);border:1px solid var(--rule);border-radius:5px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:5px;min-width:0}
 
 /* barra inferior móvil */
 .mobilebar{display:none}
@@ -299,7 +299,8 @@ body.in-app #app{display:block}
   @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 }
 @page{size:A4 landscape;margin:12mm}
-.printonly.print-list-c{display:none!important}
+.printonly.print-list{display:none!important}
+.printonly.print-agenda{display:none!important}
 @media print{
   body{background:#fff;font-size:11px}
   .topbar,#catalogo,.viewbar,.mobilebar,.mask,.no-print,.srcnote,.nohours{display:none!important}
@@ -307,39 +308,48 @@ body.in-app #app{display:block}
   .panel{border:none}
   .printonly{display:block}
   #mobileviews{display:none!important}
-  #gridwrap{display:block!important}
-  .scroller{overflow:visible}
-  .grid{min-width:0;page-break-inside:avoid}
+  #gridwrap{display:none!important}
   .blk{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .blk.conflict{outline:2px solid #000}
   .gh{position:static}
   .print-head h2{font-family:"Archivo",sans-serif;font-size:16px;margin:0}
   .print-head p{margin:3px 0 9px;font-size:10px;color:#444}
-  .print-list{margin-top:10px;page-break-inside:avoid}
-  .print-list table{width:100%;border-collapse:collapse;font-size:9.5px}
-  .print-list th,.print-list td{border:1px solid #999;padding:3px 5px;text-align:left}
-  .print-list th{background:#eee}
+  .print-agenda h3{font-family:"Archivo",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    margin:12px 0 5px;color:#555;border-bottom:1px solid #ccc;padding-bottom:3px}
+  .print-agenda h3:first-child{margin-top:0}
+  .print-agenda .arow{page-break-inside:avoid}
+  .print-agenda .acard{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-/* ===== formato Hoja A4 ===== */
+/* ===== formato A4 horizontal (grilla semanal + detalle) ===== */
 @media print{
-  body.print-a4 .grid{grid-template-columns:44px repeat(6,1fr)}
+  body.print-a4h #gridwrap{display:block!important}
+  body.print-a4h .scroller{overflow:visible}
+  body.print-a4h .grid{min-width:0;grid-template-columns:44px repeat(6,1fr);page-break-inside:avoid}
+  body.print-a4h .print-list{display:block!important;margin-top:10px;page-break-inside:avoid}
+  body.print-a4h .print-list table{width:100%;border-collapse:collapse;font-size:9.5px}
+  body.print-a4h .print-list th,body.print-a4h .print-list td{border:1px solid #999;padding:3px 5px;text-align:left}
+  body.print-a4h .print-list th{background:#eee}
 }
-/* ===== formato Imagen (apaisada 16:9, smartphone) ===== */
+/* ===== formato A4 vertical (agenda día por día, para papel) ===== */
 @media print{
-  body.print-imagen{font-size:9px}
-  body.print-imagen .cols{padding:5mm 6mm}
-  body.print-imagen .grid{grid-template-columns:36px repeat(6,1fr)}
-  body.print-imagen .gh{font-size:9px;padding:4px 0}
-  body.print-imagen .time-lbl{font-size:7.5px}
-  body.print-imagen .blk{padding:1px 4px;font-size:8px;line-height:1.12}
-  body.print-imagen .blk .h{font-size:6.5px;margin-top:0}
-  body.print-imagen .print-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  body.print-imagen .print-head h2{font-size:13px}
-  body.print-imagen .print-head p{margin:0;font-size:7.5px;color:#555;text-align:right}
-  body.print-imagen .print-list{display:none!important}
-  body.print-imagen .print-list-c{display:block!important;margin-top:8px;font-family:"IBM Plex Mono",monospace;
-    font-size:7px;color:#333;line-height:1.5}
-  body.print-imagen .legend{font-size:8px}
+  body.print-a4v .print-agenda{display:block!important;font-size:10.5px}
+  body.print-a4v .arail{width:44px;font-size:9.5px}
+  body.print-a4v .acard .t{font-size:11px}
+  body.print-a4v .acard .m{font-size:9px}
+}
+/* ===== formato para celular (agenda vertical, proporción de pantalla) ===== */
+@media print{
+  body.print-celular .cols{padding:5mm 6mm}
+  body.print-celular .print-head{display:flex;flex-direction:column;gap:1mm}
+  body.print-celular .print-head h2{font-size:14px}
+  body.print-celular .print-head p{font-size:9px;color:#555}
+  body.print-celular .print-agenda{display:block!important;font-size:13px}
+  body.print-celular .print-agenda h3{font-size:12.5px;margin:14px 0 6px}
+  body.print-celular .arail{width:52px;font-size:11.5px}
+  body.print-celular .acard{padding:9px 11px}
+  body.print-celular .acard .t{font-size:13.5px}
+  body.print-celular .acard .m{font-size:10.5px}
+  body.print-celular .legend{font-size:10px}
 }
 </style>
 </head>
@@ -376,10 +386,11 @@ body.in-app #app{display:block}
       <div class="stat" id="stClashWrap"><b id="stClash">0</b><small>choques</small></div>
     </div>
     <div class="topact">
-      <button class="btn hide-s" onclick="clearAll()">Vaciar</button>
+      <button class="btn" onclick="clearAll()">Vaciar</button>
       <div class="fmt"><select id="fmt" aria-label="Formato de impresión" title="Formato de impresión">
-        <option value="imagen">Imagen</option>
-        <option value="a4">Hoja A4</option>
+        <option value="a4v">A4 vertical</option>
+        <option value="a4h">A4 horizontal</option>
+        <option value="celular">Para el celular</option>
       </select></div>
       <button class="btn primary" onclick="imprimir()">Imprimir</button>
     </div>
@@ -409,7 +420,7 @@ body.in-app #app{display:block}
       <div class="srcnote no-print">Fuente: <a href="https://eco.mdp.edu.ar/horarios-de-cursada">eco.mdp.edu.ar/horarios-de-cursada</a>
         · datos relevados el 07/08/2026 · horarios sujetos a modificaciones.</div>
       <div class="printonly print-list" id="printList"></div>
-      <div class="printonly print-list-c" id="printListC"></div>
+      <div class="printonly print-agenda" id="printAgenda"></div>
     </section>
 
     <!-- MATERIAS -->
@@ -1021,7 +1032,7 @@ function refrescarAviso(){
 refrescarAviso();
 (function(){
   const f=document.getElementById("fmt");
-  if(f)f.value=localStorage.getItem("fceys_print")||(window.innerWidth<=640?"imagen":"a4");
+  if(f)f.value=localStorage.getItem("fceys_print")||(window.innerWidth<=640?"celular":"a4h");
 })();
 
 function entrar(k){
@@ -1182,7 +1193,6 @@ function renderPanel(){
   }
   document.getElementById("prev").disabled=paso===0;
   const last=paso===P.length-1;
-  document.getElementById("next").disabled=last;
   document.getElementById("next").textContent=last?"Listo ✓":"Siguiente →";
 }
 function irA(i){paso=i;query="";document.getElementById("q").value="";renderPanel();}
@@ -1304,30 +1314,26 @@ function renderAll(){
         <td>${o.c.k}</td><td>${o.c.s.length?fmt(o.c.s):"sin horario"}</td>
         <td>${o.c.doc}</td><td>${[o.x.nota,o.c.nota].filter(Boolean).join(" · ")}</td></tr>`).join("")+
       `</tbody></table>`:"";
-  document.getElementById("printListC").textContent=act.length
-    ? act.map(o=>`${o.x.c} ${o.x.n}${o.c.k!=="—"?` (Com ${o.c.k})`:""}`).join(" · "):"";
+  const agenda=DIAS.map((d,i)=>{const r=filasDia(d);return r?`<h3>${DIAS_L[i]}</h3>${r}`:"";}).join("");
+  document.getElementById("printAgenda").innerHTML=agenda||
+    `<p style="color:#777">Sin materias seleccionadas.</p>`;
 }
 function clearAll(){sel.clear();guardar();renderAll();}
 function imprimir(){
   const mode=document.getElementById("fmt").value;
-  document.body.classList.toggle("print-imagen",mode==="imagen");
-  document.body.classList.toggle("print-a4",mode!=="imagen");
+  document.body.classList.remove("print-a4h","print-a4v","print-celular");
+  document.body.classList.add("print-"+mode);
   localStorage.setItem("fceys_print",mode);
   let pg=document.getElementById("pageRule");
-  if(mode==="imagen"){
-    slot=14;
-    if(!pg){pg=document.createElement("style");pg.id="pageRule";document.head.appendChild(pg);}
-    pg.textContent="@page{size:297mm 167mm;margin:0}";
-  }else{
-    slot=26;
-    if(pg)pg.textContent="";
-  }
+  if(!pg){pg=document.createElement("style");pg.id="pageRule";document.head.appendChild(pg);}
+  if(mode==="a4v")pg.textContent="@page{size:A4 portrait;margin:14mm}";
+  else if(mode==="celular")pg.textContent="@page{size:100mm 217mm;margin:6mm}";
+  else pg.textContent="@page{size:A4 landscape;margin:12mm}";
   if(carrera)renderGrid();
   window.print();
 }
 addEventListener("afterprint",()=>{
-  slot=26;
-  document.body.classList.remove("print-imagen","print-a4");
+  document.body.classList.remove("print-a4h","print-a4v","print-celular");
   const pg=document.getElementById("pageRule");
   if(pg)pg.textContent="";
   if(carrera)renderGrid();
@@ -1345,8 +1351,13 @@ function setTab(t){tab=t;
 document.getElementById("q").oninput=e=>{query=e.target.value.toLowerCase();renderPanel();};
 document.getElementById("prev").onclick=()=>{if(paso>0){paso--;renderPanel();
   document.getElementById("catalogo").scrollIntoView({behavior:"smooth",block:"start"});}};
-document.getElementById("next").onclick=()=>{if(paso<pasos().length-1){paso++;renderPanel();
-  document.getElementById("catalogo").scrollIntoView({behavior:"smooth",block:"start"});}};
+document.getElementById("next").onclick=()=>{
+  if(paso<pasos().length-1){paso++;renderPanel();
+    document.getElementById("catalogo").scrollIntoView({behavior:"smooth",block:"start"});
+  }else{
+    setTab("tablero");
+  }
+};
 document.getElementById("seg").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;
   vista=b.dataset.v;
