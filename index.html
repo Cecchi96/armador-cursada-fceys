@@ -54,6 +54,15 @@ button{font-family:inherit}
 .stamp b{color:var(--ink)}
 .stamp .det{font-family:"IBM Plex Mono",monospace;font-size:11px;margin-top:6px;display:block;color:var(--ink-3)}
 .stamp a{color:var(--ink)}
+.saved{max-width:760px;margin:0 auto 12px;padding:0 20px;font-size:12.5px;color:var(--ink-2)}
+.saved div{border:1px solid #BFE3D8;border-left:4px solid var(--ok);background:#EAF7F2;
+  border-radius:4px;padding:10px 13px;line-height:1.5}
+.saved b{color:var(--ink)}
+.saved button{font-family:"Archivo",sans-serif;font-weight:700;font-size:11px;margin:0 4px;
+  padding:4px 10px;border:1px solid var(--ok);border-radius:999px;background:#fff;
+  color:#0B5C4F;cursor:pointer}
+.saved button:hover{background:#0B5C4F;color:#fff}
+.saved .hint{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-3)}
 
 /* ============ APP ============ */
 #app{display:none}
@@ -61,33 +70,45 @@ body.in-app #pick{display:none}
 body.in-app #app{display:block}
 
 .topbar{background:var(--card);border-bottom:2px solid var(--ink);
-  padding:10px 18px calc(10px);position:sticky;top:0;z-index:40}
-.topin{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.chip-car{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--rule);
-  border-radius:6px;padding:7px 11px;cursor:pointer;color:var(--ink)}
+  padding:5px 16px;position:sticky;top:0;z-index:40}
+.topin{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip-car{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--rule);
+  border-radius:6px;padding:4px 8px;cursor:pointer;color:var(--ink)}
 .chip-car:hover{border-color:var(--ink)}
-.chip-car .ci{width:26px;height:26px;border-radius:6px;flex:none;display:flex;align-items:center;
-  justify-content:center;color:#fff;font-family:"Archivo",sans-serif;font-weight:800;font-size:10px}
+.chip-car .ci{width:21px;height:21px;border-radius:6px;flex:none;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-family:"Archivo",sans-serif;font-weight:800;font-size:8px}
 .chip-car .t{text-align:left}
-.chip-car .t b{display:block;font-family:"Archivo",sans-serif;font-weight:800;font-size:13.5px;line-height:1.1}
-.chip-car .t span{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;
-  color:var(--ink-3);text-transform:uppercase}
-.chip-car .sw{margin-left:4px;color:var(--ink-3);font-size:11px}
-.topstats{display:flex;gap:14px;margin-left:auto;align-items:center}
+.chip-car .t b{display:block;font-family:"Archivo",sans-serif;font-weight:800;font-size:11.5px;line-height:1}
+.chip-car .t span{display:block;font-family:"IBM Plex Mono",monospace;font-size:7px;line-height:1;
+  letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin-top:2px}
+.chip-car .sw{margin-left:4px;color:var(--ink-3);font-size:10px}
+.topstats{display:flex;gap:12px;margin-left:auto;align-items:center}
 .stat{display:flex;flex-direction:column;line-height:1.05}
-.stat b{font-family:"Archivo",sans-serif;font-size:18px;font-weight:800}
-.stat small{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--ink-3);margin-top:2px}
+.stat b{font-family:"Archivo",sans-serif;font-size:15px;font-weight:800}
+.stat small{font-family:"IBM Plex Mono",monospace;font-size:7.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-3);margin-top:1px}
 .stat.bad b{color:var(--alert)}
-.topact{display:flex;gap:6px}
-.btn{font-family:"Archivo",sans-serif;font-weight:700;font-size:11.5px;text-transform:uppercase;
-  letter-spacing:.05em;padding:9px 13px;border:1px solid var(--rule);background:#fff;
+.topact{display:flex;gap:6px;align-items:center}
+.btn{font-family:"Archivo",sans-serif;font-weight:700;font-size:10px;text-transform:uppercase;
+  letter-spacing:.05em;padding:6px 10px;border:1px solid var(--rule);background:#fff;
   border-radius:4px;cursor:pointer;color:var(--ink)}
 .btn:hover:not(:disabled){border-color:var(--ink)}
 .btn:disabled{opacity:.4;cursor:default}
 .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.wide{flex:1;text-align:center}
+.fmt{position:relative}
+.fmt select{appearance:none;-webkit-appearance:none;font-family:"Archivo",sans-serif;font-weight:700;
+  font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:6px 24px 6px 10px;
+  border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
+.fmt::after{content:"▾";position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  font-size:9px;color:var(--ink-3);pointer-events:none}
 @media(max-width:900px){.topstats{gap:10px}.topact .hide-s{display:none}}
+@media(max-width:640px){
+  .topbar{padding:4px 10px}
+  .topact{order:3;flex:1 1 100%;justify-content:flex-end}
+  .fmt{flex:1}
+  .fmt select{width:100%}
+}
 
 .cols{max-width:1440px;margin:0 auto;padding:16px 18px 60px;
   display:grid;grid-template-columns:1fr 430px;gap:20px;align-items:start}
@@ -138,13 +159,15 @@ body.in-app #app{display:block}
   font-family:"Public Sans",sans-serif;font-size:15px;color:var(--ink)}
 
 /* tarjeta de materia */
-.mcard{padding:12px 14px;border-bottom:1px solid var(--rule-soft)}
+.mcard{padding:12px 14px;border-bottom:1px solid var(--rule-soft);cursor:pointer;position:relative}
 .mcard:last-child{border-bottom:none}
+.mcard:hover{background:#F7FAFC}
 .mcard.on{background:#EFF5FA}
+.mcard.on:hover{background:#E8F1F9}
 .mcard.clash{box-shadow:inset 3px 0 0 var(--alert)}
-.mtop{display:flex;gap:10px;align-items:flex-start}
+.mtop{display:flex;gap:10px;align-items:flex-start;pointer-events:none}
 .box{width:19px;height:19px;border:1.5px solid var(--ink-3);border-radius:4px;flex:none;
-  margin-top:2px;position:relative;background:#fff;cursor:pointer}
+  margin-top:2px;position:relative;background:#fff}
 .box.on{background:var(--ink);border-color:var(--ink)}
 .box.on::after{content:"";position:absolute;left:5.5px;top:1.5px;width:5px;height:10px;
   border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -276,16 +299,17 @@ body.in-app #app{display:block}
   @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 }
 @page{size:A4 landscape;margin:12mm}
+.printonly.print-list-c{display:none!important}
 @media print{
   body{background:#fff;font-size:11px}
-  .topbar,#catalogo,.viewbar,.mobilebar,.mask,.no-print,.srcnote{display:none!important}
+  .topbar,#catalogo,.viewbar,.mobilebar,.mask,.no-print,.srcnote,.nohours{display:none!important}
   .cols{display:block;padding:0;max-width:none}
   .panel{border:none}
   .printonly{display:block}
   #mobileviews{display:none!important}
   #gridwrap{display:block!important}
   .scroller{overflow:visible}
-  .grid{min-width:0;grid-template-columns:44px repeat(6,1fr);page-break-inside:avoid}
+  .grid{min-width:0;page-break-inside:avoid}
   .blk{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .blk.conflict{outline:2px solid #000}
   .gh{position:static}
@@ -295,6 +319,27 @@ body.in-app #app{display:block}
   .print-list table{width:100%;border-collapse:collapse;font-size:9.5px}
   .print-list th,.print-list td{border:1px solid #999;padding:3px 5px;text-align:left}
   .print-list th{background:#eee}
+}
+/* ===== formato Hoja A4 ===== */
+@media print{
+  body.print-a4 .grid{grid-template-columns:44px repeat(6,1fr)}
+}
+/* ===== formato Imagen (apaisada 16:9, smartphone) ===== */
+@media print{
+  body.print-imagen{font-size:9px}
+  body.print-imagen .cols{padding:5mm 6mm}
+  body.print-imagen .grid{grid-template-columns:36px repeat(6,1fr)}
+  body.print-imagen .gh{font-size:9px;padding:4px 0}
+  body.print-imagen .time-lbl{font-size:7.5px}
+  body.print-imagen .blk{padding:1px 4px;font-size:8px;line-height:1.12}
+  body.print-imagen .blk .h{font-size:6.5px;margin-top:0}
+  body.print-imagen .print-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  body.print-imagen .print-head h2{font-size:13px}
+  body.print-imagen .print-head p{margin:0;font-size:7.5px;color:#555;text-align:right}
+  body.print-imagen .print-list{display:none!important}
+  body.print-imagen .print-list-c{display:block!important;margin-top:8px;font-family:"IBM Plex Mono",monospace;
+    font-size:7px;color:#333;line-height:1.5}
+  body.print-imagen .legend{font-size:8px}
 }
 </style>
 </head>
@@ -308,6 +353,7 @@ body.in-app #app{display:block}
     <p>Elegí tu carrera, marcá las materias año por año y mirá cómo te queda la semana.</p>
   </div></div>
   <div class="pick-list" id="pickList"></div>
+  <div class="saved" id="savedNote" hidden></div>
   <div class="stamp"><div>
     <b>Datos tomados de eco.mdp.edu.ar el viernes 7 de agosto de 2026.</b>
     La facultad los publica como “en revisión y sujetos a modificaciones”: confirmá en
@@ -331,7 +377,11 @@ body.in-app #app{display:block}
     </div>
     <div class="topact">
       <button class="btn hide-s" onclick="clearAll()">Vaciar</button>
-      <button class="btn primary" onclick="window.print()">Imprimir</button>
+      <div class="fmt"><select id="fmt" aria-label="Formato de impresión" title="Formato de impresión">
+        <option value="imagen">Imagen</option>
+        <option value="a4">Hoja A4</option>
+      </select></div>
+      <button class="btn primary" onclick="imprimir()">Imprimir</button>
     </div>
   </div></div>
 
@@ -359,6 +409,7 @@ body.in-app #app{display:block}
       <div class="srcnote no-print">Fuente: <a href="https://eco.mdp.edu.ar/horarios-de-cursada">eco.mdp.edu.ar/horarios-de-cursada</a>
         · datos relevados el 07/08/2026 · horarios sujetos a modificaciones.</div>
       <div class="printonly print-list" id="printList"></div>
+      <div class="printonly print-list-c" id="printListC"></div>
     </section>
 
     <!-- MATERIAS -->
@@ -921,7 +972,8 @@ M.forEach(x=>{x.carr=x.car.split(" ");x.coms=x.coms.map(c=>({
   k:c[0],doc:c[1]||"",s:parseS(c[2]||""),nota:c[3]||""}));IDX[x.i]=x;});
 
 /* ---------- estado ---------- */
-let carrera=null, paso=0, query="", vista="grilla", diaSel=0, tab="tablero";
+let carrera=null, paso=0, query="", vista=window.innerWidth<=1100?"lista":"grilla",
+  diaSel=0, tab="tablero", slot=26;
 const sel=new Map();          /* materiaId -> comisión k */
 
 const deCarrera=cr=>M.filter(x=>x.carr.includes(cr));
@@ -946,10 +998,38 @@ const seleccionadas=()=>[...sel].map(([i,k])=>({x:IDX[i],c:IDX[i].coms.find(c=>c
   });
 })();
 
+/* ---------- persistencia por carrera ---------- */
+const CLAVE=k=>"fceys_sel_"+k;
+function guardar(){if(!carrera)return;try{localStorage.setItem(CLAVE(carrera),JSON.stringify([...sel]));}catch(e){}}
+function restaurar(){
+  sel.clear();
+  try{
+    const raw=localStorage.getItem(CLAVE(carrera));
+    if(!raw)return;
+    JSON.parse(raw).forEach(([i,k])=>{if(IDX[i]&&IDX[i].coms.some(c=>c.k===k))sel.set(i,k);});
+  }catch(e){sel.clear();}
+}
+function refrescarAviso(){
+  const n=document.getElementById("savedNote");
+  const saved=Object.keys(CARRERAS).filter(k=>{
+    try{const r=localStorage.getItem(CLAVE(k));return r&&JSON.parse(r).length>0;}catch(e){return false;}});
+  n.hidden=!saved.length;
+  if(saved.length)n.innerHTML=`<div><b>${saved.length>1?"Tenés cursadas guardadas":"Tenés una cursada guardada"} en este dispositivo</b>
+    ${saved.map(k=>`<button onclick="entrar('${k}')">${CARRERAS[k].n}</button>`).join("")}
+    <span class="hint">Al entrar vas directo al tablero.</span></div>`;
+}
+refrescarAviso();
+(function(){
+  const f=document.getElementById("fmt");
+  if(f)f.value=localStorage.getItem("fceys_print")||(window.innerWidth<=640?"imagen":"a4");
+})();
+
 function entrar(k){
   carrera=k;paso=0;query="";document.getElementById("q").value="";
+  restaurar();
   document.body.classList.add("in-app");
-  setTab("tablero");renderAll();window.scrollTo(0,0);
+  setTab(sel.size?"tablero":"materias");
+  renderAll();window.scrollTo(0,0);
 }
 
 /* ---------- cambio de carrera ---------- */
@@ -968,9 +1048,10 @@ function askSwitch(){
 }
 function volverAPick(mantener){
   closeSheet();
-  if(!mantener) sel.clear();
+  if(!mantener){sel.clear();if(carrera)localStorage.removeItem(CLAVE(carrera));}
   document.body.classList.remove("in-app");
   window.scrollTo(0,0);
+  refrescarAviso();
 }
 
 /* ---------- hoja ---------- */
@@ -1026,12 +1107,12 @@ function abrirComs(id){
       <button class="btn primary wide" onclick="closeSheet()">${actual?"Listo":"Cancelar"}</button>
     </div>`);
 }
-function elegirCom(id,k){sel.set(id,k);closeSheet();renderAll();}
-function quitar(id){sel.delete(id);closeSheet();renderAll();}
+function elegirCom(id,k){sel.set(id,k);guardar();closeSheet();renderAll();}
+function quitar(id){sel.delete(id);guardar();closeSheet();renderAll();}
 function toggleMateria(id){
   const x=IDX[id];
-  if(sel.has(id)){sel.delete(id);renderAll();return;}
-  if(x.coms.length===1){sel.set(id,x.coms[0].k);renderAll();}
+  if(sel.has(id)){sel.delete(id);guardar();renderAll();return;}
+  if(x.coms.length===1){sel.set(id,x.coms[0].k);guardar();renderAll();}
   else abrirComs(id);
 }
 
@@ -1041,10 +1122,9 @@ function tarjeta(x,bad,mostrarAnio){
   const cl=bad.has(x.i),una=x.coms.length===1;
   const ch=com?chocaCon(x.i,com):[];
   const otras=x.carr.filter(c=>c!==carrera);
-  return `<div class="mcard${k?" on":""}${cl?" clash":""}">
+  return `<div class="mcard${k?" on":""}${cl?" clash":""}" onclick="toggleMateria('${x.i}')">
     <div class="mtop">
       <span class="box${k?" on":""}" role="checkbox" aria-checked="${!!k}" tabindex="0"
-        onclick="toggleMateria('${x.i}')"
         onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleMateria('${x.i}')}"></span>
       <div style="flex:1">
         <div class="nm"><span class="cd">${x.c}</span>${x.n}</div>
@@ -1060,16 +1140,16 @@ function tarjeta(x,bad,mostrarAnio){
       <span class="count">${una?"1 comisión":x.coms.length+" comisiones"}</span>
     </div>
     ${una&&!k
-      ? `<button class="picker" onclick="toggleMateria('${x.i}')">
+      ? `<button class="picker" onclick="event.stopPropagation();toggleMateria('${x.i}')">
            <span>${x.coms[0].s.length?fmt(x.coms[0].s):"Horario no publicado"}</span>
            <span class="chev">agregar +</span></button>`
       : k
-      ? `<button class="picker chosen${ch.length?" bad":""}" onclick="abrirComs('${x.i}')">
+      ? `<button class="picker chosen${ch.length?" bad":""}" onclick="event.stopPropagation();abrirComs('${x.i}')">
            <span><span class="lbl">${com.k==="—"?"Cursada única":"Comisión "+com.k}</span>
            <span class="hrs">${com.s.length?fmt(com.s):"Horario no publicado"}</span></span>
            <span class="chev">${una?"quitar":"cambiar ▾"}</span></button>
          ${ch.length?`<div class="warnline">Choca con ${ch.join(", ")}</div>`:""}`
-      : `<button class="picker" onclick="abrirComs('${x.i}')">
+      : `<button class="picker" onclick="event.stopPropagation();abrirComs('${x.i}')">
            <span>Elegir comisión</span><span class="chev">▾</span></button>`}
   </div>`;
 }
@@ -1118,21 +1198,21 @@ const esCelular=()=>window.innerWidth<=1100;
 
 function renderGrid(){
   const G=document.getElementById("grid"),bad=conflictos(),{lo,slots}=limites();
-  const H=slots*26;G.innerHTML="";
+  const H=slots*slot;G.innerHTML="";
   G.insertAdjacentHTML("beforeend",`<div class="gh"></div>`);
   DIAS_L.forEach(d=>G.insertAdjacentHTML("beforeend",`<div class="gh">${d}</div>`));
   let t=`<div class="times" style="height:${H}px">`;
   for(let i=0;i<=slots;i++) if((lo+i*30)%60===0)
-    t+=`<div class="time-lbl" style="top:${i*26}px">${hhmm(lo+i*30)}</div>`;
+    t+=`<div class="time-lbl" style="top:${i*slot}px">${hhmm(lo+i*30)}</div>`;
   G.insertAdjacentHTML("beforeend",t+`</div>`);
   DIAS.forEach(dia=>{
     let h=`<div class="day" style="height:${H}px">`;
-    for(let i=1;i<slots;i++) h+=`<div class="rule ${(lo+i*30)%60===0?"hour":""}" style="top:${i*26}px"></div>`;
+    for(let i=1;i<slots;i++) h+=`<div class="rule ${(lo+i*30)%60===0?"hour":""}" style="top:${i*slot}px"></div>`;
     const bl=[];
     seleccionadas().forEach(o=>o.c.s.filter(s=>s.d===dia).forEach(s=>bl.push({o,s})));
     bl.sort((a,b)=>mm(a.s.a)-mm(b.s.a));
     bl.forEach(it=>{
-      const top=(mm(it.s.a)-lo)/30*26,ht=(mm(it.s.b)-mm(it.s.a))/30*26;
+      const top=(mm(it.s.a)-lo)/30*slot,ht=(mm(it.s.b)-mm(it.s.a))/30*slot;
       const ov=bl.filter(z=>mm(z.s.a)<mm(it.s.b)&&mm(it.s.a)<mm(z.s.b));
       const idx=ov.indexOf(it),n=ov.length,w=100/n;
       h+=`<div class="blk ${bad.has(it.o.x.i)?"conflict":""}" onclick="abrirComs('${it.o.x.i}')"
@@ -1179,6 +1259,7 @@ function pickDay(i){diaSel=i;renderMovil();}
 function renderAll(){
   if(!carrera)return;
   const cv=CARRERAS[carrera];
+  document.querySelectorAll("#seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===vista));
   document.getElementById("chipCi").textContent=carrera;
   document.getElementById("chipCi").style.background=cv.c;
   document.getElementById("chipNom").textContent=cv.n;
@@ -1223,8 +1304,37 @@ function renderAll(){
         <td>${o.c.k}</td><td>${o.c.s.length?fmt(o.c.s):"sin horario"}</td>
         <td>${o.c.doc}</td><td>${[o.x.nota,o.c.nota].filter(Boolean).join(" · ")}</td></tr>`).join("")+
       `</tbody></table>`:"";
+  document.getElementById("printListC").textContent=act.length
+    ? act.map(o=>`${o.x.c} ${o.x.n}${o.c.k!=="—"?` (Com ${o.c.k})`:""}`).join(" · "):"";
 }
-function clearAll(){sel.clear();renderAll();}
+function clearAll(){sel.clear();guardar();renderAll();}
+function imprimir(){
+  const mode=document.getElementById("fmt").value;
+  document.body.classList.toggle("print-imagen",mode==="imagen");
+  document.body.classList.toggle("print-a4",mode!=="imagen");
+  localStorage.setItem("fceys_print",mode);
+  let pg=document.getElementById("pageRule");
+  if(mode==="imagen"){
+    slot=14;
+    if(!pg){pg=document.createElement("style");pg.id="pageRule";document.head.appendChild(pg);}
+    pg.textContent="@page{size:297mm 167mm;margin:0}";
+  }else{
+    slot=26;
+    if(pg)pg.textContent="";
+  }
+  if(carrera)renderGrid();
+  window.print();
+}
+addEventListener("afterprint",()=>{
+  slot=26;
+  document.body.classList.remove("print-imagen","print-a4");
+  const pg=document.getElementById("pageRule");
+  if(pg)pg.textContent="";
+  if(carrera)renderGrid();
+});
+document.getElementById("fmt").addEventListener("change",e=>{
+  localStorage.setItem("fceys_print",e.target.value);
+});
 function setTab(t){tab=t;
   document.body.classList.remove("tab-materias","tab-tablero");
   document.body.classList.add("tab-"+t);
