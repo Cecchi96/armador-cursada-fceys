@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Armador de cursada · FCEyS UNMdP · 2º cuatrimestre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10233F; --ink-2:#3B5170; --ink-3:#7A8CA3;
+  --paper:#EEF2F5; --card:#FFF;
+  --rule:#CBD7E1; --rule-soft:#E2E9EF;
+  --c-1ro:#3E7CB1; --c-2do:#2A6F97; --c-3ro:#1C5D82;
+  --c-4to:#17496B; --c-5to:#6D3B96;
+  --c-electiva:#0E7A69; --c-optativa:#9A6410; --c-requisito:#A11744;
+  --alert:#D0342C; --ok:#0E7A69; --slot:26px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);
+  font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ============ PANTALLA 1 · CARRERA ============ */
+#pick{min-height:100vh;display:flex;flex-direction:column}
+.pick-head{background:var(--card);border-bottom:2px solid var(--ink);padding:26px 20px 20px}
+.pick-in{max-width:760px;margin:0 auto}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-2);margin:0 0 7px}
+.pick-head h1{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:90%;
+  font-size:clamp(24px,5vw,38px);line-height:1.02;letter-spacing:-.02em;margin:0}
+.pick-head p{margin:10px 0 0;color:var(--ink-2);font-size:14px}
+.pick-list{max-width:760px;margin:20px auto 40px;padding:0 20px;width:100%}
+.pick-list h2{font-family:"Archivo",sans-serif;font-size:12px;text-transform:uppercase;
+  letter-spacing:.09em;color:var(--ink-3);margin:22px 0 9px}
+.carbtn{display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:13px 14px;
+  margin-bottom:8px;cursor:pointer;color:var(--ink)}
+.carbtn:hover{border-color:var(--ink);box-shadow:0 2px 10px rgba(16,35,63,.07)}
+.carbtn .ci{width:38px;height:38px;border-radius:8px;flex:none;display:flex;
+  align-items:center;justify-content:center;color:#fff;
+  font-family:"Archivo",sans-serif;font-weight:800;font-size:12px}
+.carbtn .cn{font-weight:600;font-size:15px;line-height:1.2}
+.carbtn .cs{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);margin-top:3px}
+.carbtn .ch{margin-left:auto;color:var(--ink-3);font-size:19px}
+.stamp{max-width:760px;margin:0 auto 46px;padding:0 20px;font-size:12.5px;color:var(--ink-2)}
+.stamp div{border:1px solid var(--rule);border-left:4px solid var(--ink);background:var(--card);
+  border-radius:4px;padding:11px 13px}
+.stamp b{color:var(--ink)}
+.stamp .det{font-family:"IBM Plex Mono",monospace;font-size:11px;margin-top:6px;display:block;color:var(--ink-3)}
+.stamp a{color:var(--ink)}
+
+/* ============ APP ============ */
+#app{display:none}
+body.in-app #pick{display:none}
+body.in-app #app{display:block}
+
+.topbar{background:var(--card);border-bottom:2px solid var(--ink);
+  padding:10px 18px calc(10px);position:sticky;top:0;z-index:40}
+.topin{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.chip-car{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--rule);
+  border-radius:6px;padding:7px 11px;cursor:pointer;color:var(--ink)}
+.chip-car:hover{border-color:var(--ink)}
+.chip-car .ci{width:26px;height:26px;border-radius:6px;flex:none;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-family:"Archivo",sans-serif;font-weight:800;font-size:10px}
+.chip-car .t{text-align:left}
+.chip-car .t b{display:block;font-family:"Archivo",sans-serif;font-weight:800;font-size:13.5px;line-height:1.1}
+.chip-car .t span{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;
+  color:var(--ink-3);text-transform:uppercase}
+.chip-car .sw{margin-left:4px;color:var(--ink-3);font-size:11px}
+.topstats{display:flex;gap:14px;margin-left:auto;align-items:center}
+.stat{display:flex;flex-direction:column;line-height:1.05}
+.stat b{font-family:"Archivo",sans-serif;font-size:18px;font-weight:800}
+.stat small{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-3);margin-top:2px}
+.stat.bad b{color:var(--alert)}
+.topact{display:flex;gap:6px}
+.btn{font-family:"Archivo",sans-serif;font-weight:700;font-size:11.5px;text-transform:uppercase;
+  letter-spacing:.05em;padding:9px 13px;border:1px solid var(--rule);background:#fff;
+  border-radius:4px;cursor:pointer;color:var(--ink)}
+.btn:hover:not(:disabled){border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.wide{flex:1;text-align:center}
+@media(max-width:900px){.topstats{gap:10px}.topact .hide-s{display:none}}
+
+.cols{max-width:1440px;margin:0 auto;padding:16px 18px 60px;
+  display:grid;grid-template-columns:1fr 430px;gap:20px;align-items:start}
+@media(max-width:1100px){.cols{grid-template-columns:1fr;padding:12px 12px 96px}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:5px}
+
+/* barra inferior móvil */
+.mobilebar{display:none}
+@media(max-width:1100px){
+  .mobilebar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:#F7F9FB;border-top:1px solid var(--rule);
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  .mobilebar .row{display:flex;gap:8px;max-width:640px;margin:0 auto}
+  body.tab-materias #tablero{display:none}
+  body.tab-tablero #catalogo{display:none}
+}
+.tabbtn{flex:1;padding:11px;border:1px solid var(--rule);background:#fff;border-radius:5px;
+  font-family:"Archivo",sans-serif;font-weight:700;font-size:12.5px;text-transform:uppercase;
+  letter-spacing:.04em;color:var(--ink-2);cursor:pointer;position:relative}
+.tabbtn[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabbtn .n{display:inline-block;margin-left:5px;min-width:16px;padding:0 4px;border-radius:8px;
+  background:var(--ok);color:#fff;font-size:10px;line-height:16px}
+.tabbtn[aria-selected="true"] .n{background:#fff;color:var(--ink)}
+
+/* ---------- secuencia por año ---------- */
+.wiz-head{padding:12px 14px 11px;border-bottom:1px solid var(--rule)}
+.wiz-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wiz-step{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3)}
+.wiz-title{font-family:"Archivo",sans-serif;font-weight:800;font-size:19px;margin:4px 0 0;
+  display:flex;align-items:center;gap:8px}
+.wiz-title i{width:11px;height:11px;border-radius:2px;flex:none}
+.wiz-sub{font-size:12.5px;color:var(--ink-2);margin:4px 0 0}
+.bar{height:4px;background:var(--rule-soft);border-radius:2px;margin-top:11px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--ink);transition:width .25s ease}
+.steps{display:flex;gap:4px;padding:9px 14px;border-bottom:1px solid var(--rule-soft);
+  overflow-x:auto;background:#F7F9FB;-webkit-overflow-scrolling:touch}
+.steps button{flex:none;padding:6px 11px;border:1px solid var(--rule);background:#fff;
+  border-radius:999px;cursor:pointer;color:var(--ink-2);
+  font-family:"IBM Plex Mono",monospace;font-size:11px;white-space:nowrap}
+.steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.steps .n{display:inline-block;margin-left:5px;min-width:15px;padding:0 4px;border-radius:8px;
+  background:var(--ok);color:#fff;font-size:10px;line-height:15px;text-align:center}
+.steps button[aria-current="true"] .n{background:#fff;color:var(--ink)}
+.search{padding:10px 14px;border-bottom:1px solid var(--rule-soft)}
+.search input{width:100%;padding:10px 11px;border:1px solid var(--rule);border-radius:4px;
+  font-family:"Public Sans",sans-serif;font-size:15px;color:var(--ink)}
+
+/* tarjeta de materia */
+.mcard{padding:12px 14px;border-bottom:1px solid var(--rule-soft)}
+.mcard:last-child{border-bottom:none}
+.mcard.on{background:#EFF5FA}
+.mcard.clash{box-shadow:inset 3px 0 0 var(--alert)}
+.mtop{display:flex;gap:10px;align-items:flex-start}
+.box{width:19px;height:19px;border:1.5px solid var(--ink-3);border-radius:4px;flex:none;
+  margin-top:2px;position:relative;background:#fff;cursor:pointer}
+.box.on{background:var(--ink);border-color:var(--ink)}
+.box.on::after{content:"";position:absolute;left:5.5px;top:1.5px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.nm{font-weight:600;font-size:14px;line-height:1.25}
+.cd{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-2);margin-right:6px}
+.mt{font-size:12px;color:var(--ink-2);margin-top:3px}
+.tg{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  padding:1px 5px;border:1px solid var(--rule);border-radius:2px;margin:2px 4px 0 0;color:var(--ink-2)}
+.tg.year{border-color:var(--ink);color:var(--ink)}
+.tg.car{border-color:var(--ink-3);color:var(--ink-3)}
+.count{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-3);
+  white-space:nowrap;padding-top:3px}
+.picker{margin-top:9px;display:flex;align-items:center;gap:9px;width:100%;
+  border:1px solid var(--rule);border-radius:4px;background:#fff;padding:9px 11px;
+  font-size:13.5px;color:var(--ink-2);cursor:pointer;text-align:left}
+.picker:hover{border-color:var(--ink)}
+.picker .chev{margin-left:auto;color:var(--ink-3);font-size:11px;white-space:nowrap}
+.picker.chosen{border-color:var(--ink);background:#F4F9FD;color:var(--ink)}
+.picker.chosen.bad{border-color:var(--alert);background:#FDF0EF}
+.picker .lbl{font-weight:600}
+.picker .hrs{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-2);
+  display:block;margin-top:2px;font-weight:400}
+.warnline{margin-top:7px;font-size:12px;color:var(--alert);font-weight:600}
+.notee{font-size:11.5px;color:var(--c-optativa);margin-top:5px;font-style:italic}
+.stepempty{padding:30px 18px;text-align:center;color:var(--ink-2);font-size:13.5px}
+.stepempty b{display:block;font-family:"Archivo",sans-serif;font-size:14px;color:var(--ink);margin-bottom:6px}
+.wiz-foot{display:flex;gap:8px;align-items:center;padding:11px 14px;border-top:1px solid var(--rule);
+  background:#F7F9FB;border-radius:0 0 5px 5px}
+
+/* ---------- tablero ---------- */
+.viewbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:9px 14px;border-bottom:1px solid var(--rule);background:#F7F9FB;border-radius:5px 5px 0 0}
+.viewbar .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-3)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:#fff}
+.seg button{padding:8px 14px;border:none;background:#fff;cursor:pointer;color:var(--ink-2);
+  font-family:"Archivo",sans-serif;font-weight:700;font-size:11.5px;text-transform:uppercase;
+  letter-spacing:.04em;border-right:1px solid var(--rule)}
+.seg button:last-child{border-right:none}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid{display:grid;grid-template-columns:52px repeat(6,minmax(112px,1fr));min-width:740px}
+.gh{font-family:"Archivo",sans-serif;font-weight:700;font-size:11.5px;text-transform:uppercase;
+  letter-spacing:.08em;text-align:center;padding:9px 0;border-bottom:1px solid var(--ink);
+  background:var(--card);position:sticky;top:0;z-index:3}
+.times{position:relative;border-right:1px solid var(--rule)}
+.time-lbl{position:absolute;right:7px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  color:var(--ink-3);transform:translateY(-6px)}
+.day{position:relative;border-right:1px solid var(--rule-soft)}
+.day:last-child{border-right:none}
+.rule{position:absolute;left:0;right:0;border-top:1px solid var(--rule-soft)}
+.rule.hour{border-top:1px solid var(--rule)}
+.blk{position:absolute;border-radius:3px;overflow:hidden;padding:4px 6px;color:#fff;
+  font-size:11.5px;line-height:1.2;border-left:4px solid rgba(0,0,0,.28);cursor:pointer}
+.blk b{display:block;font-weight:600}
+.blk .h{font-family:"IBM Plex Mono",monospace;font-size:10px;opacity:.92;display:block;margin-top:2px}
+.blk.conflict{outline:2px solid var(--alert);outline-offset:-2px;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px)}
+.daytabs{display:flex;border-bottom:1px solid var(--rule);overflow-x:auto}
+.daytabs button{flex:1;min-width:54px;padding:11px 4px;border:none;background:#fff;cursor:pointer;
+  font-family:"Archivo",sans-serif;font-weight:700;font-size:12px;color:var(--ink-3);
+  border-bottom:3px solid transparent}
+.daytabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.daytabs .pip{display:block;width:5px;height:5px;border-radius:50%;background:var(--ink-3);margin:4px auto 0}
+.daytabs .pip.none{background:transparent}
+.agenda{padding:6px 12px 14px}
+.agenda h3{font-family:"Archivo",sans-serif;font-size:12px;text-transform:uppercase;
+  letter-spacing:.08em;margin:16px 0 8px;color:var(--ink-3);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:5px}
+.agenda h3:first-child{margin-top:8px}
+.arow{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.arow:last-child{border-bottom:none}
+.arail{width:50px;flex:none;text-align:right;font-family:"IBM Plex Mono",monospace;
+  font-size:11.5px;line-height:1.35;color:var(--ink-3)}
+.arail b{display:block;color:var(--ink);font-weight:600}
+.acard{flex:1;border-left:4px solid;padding:7px 10px;border-radius:3px;background:#F7F9FB}
+.acard.cl{background:#FDF0EF;box-shadow:inset 0 0 0 1px var(--alert)}
+.acard .t{font-weight:600;font-size:13.5px;line-height:1.22}
+.acard .m{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+.acard .w{font-size:11px;color:var(--alert);font-weight:600;margin-top:3px}
+.agenda .free{padding:24px 4px;text-align:center;color:var(--ink-3);font-size:13px}
+.empty-note{padding:34px 18px;text-align:center;color:var(--ink-2);font-size:14px}
+.empty-note b{display:block;font-family:"Archivo",sans-serif;font-size:15px;color:var(--ink);margin-bottom:6px}
+.nohours{padding:12px 14px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-2)}
+.nohours b{font-family:"Archivo",sans-serif;font-size:11px;text-transform:uppercase;
+  letter-spacing:.07em;display:block;margin-bottom:5px;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;padding:10px 14px;border-top:1px solid var(--rule);
+  font-size:11.5px;color:var(--ink-2)}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:4px}
+.srcnote{padding:10px 14px;border-top:1px solid var(--rule-soft);font-size:11.5px;color:var(--ink-3)}
+.srcnote a{color:var(--ink-2)}
+
+/* ---------- hoja / modal ---------- */
+.mask{position:fixed;inset:0;background:rgba(16,35,63,.5);z-index:100;display:flex;
+  align-items:center;justify-content:center;padding:20px}
+.mask[hidden]{display:none}
+.sheet{background:#fff;border-radius:8px;width:100%;max-width:520px;max-height:86vh;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(16,35,63,.3)}
+@media(max-width:640px){
+  .mask{align-items:flex-end;padding:0}
+  .sheet{border-radius:18px 18px 0 0;max-height:88vh;
+    padding-bottom:env(safe-area-inset-bottom)}
+}
+.grab{width:38px;height:4px;background:var(--rule);border-radius:2px;margin:8px auto 2px;display:none}
+@media(max-width:640px){.grab{display:block}}
+.sheet-h{padding:14px 18px 12px;border-bottom:1px solid var(--rule)}
+.sheet-h b{font-family:"Archivo",sans-serif;font-weight:800;font-size:17px;display:block}
+.sheet-h span{font-size:12.5px;color:var(--ink-2)}
+.sheet-b{overflow-y:auto;flex:1}
+.opt{display:flex;gap:11px;padding:12px 18px;border-bottom:1px solid var(--rule-soft);
+  align-items:flex-start;cursor:pointer;width:100%;text-align:left;background:#fff;border:none}
+.opt:hover{background:#F4F8FB}
+.radio{width:19px;height:19px;border:1.5px solid var(--ink-3);border-radius:50%;flex:none;margin-top:2px}
+.radio.on{border:6px solid var(--ink)}
+.opt .on1{font-weight:600;font-size:13.5px}
+.opt .on2{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-2);margin-top:3px}
+.opt .on3{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.st{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:9.5px;padding:3px 8px;
+  border-radius:999px;white-space:nowrap;flex:none;margin-top:2px}
+.st.ok{background:#E8F5F2;color:#0B5C4F}
+.st.no{background:#FDEDEC;color:#A0281F}
+.sheet-f{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--rule);background:#F7F9FB}
+.modaltext{padding:16px 18px;font-size:14px;color:var(--ink-2)}
+.modaltext b{color:var(--ink)}
+
+.printonly{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .blk{animation:pop .16s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  body{background:#fff;font-size:11px}
+  .topbar,#catalogo,.viewbar,.mobilebar,.mask,.no-print,.srcnote{display:none!important}
+  .cols{display:block;padding:0;max-width:none}
+  .panel{border:none}
+  .printonly{display:block}
+  #mobileviews{display:none!important}
+  #gridwrap{display:block!important}
+  .scroller{overflow:visible}
+  .grid{min-width:0;grid-template-columns:44px repeat(6,1fr);page-break-inside:avoid}
+  .blk{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .blk.conflict{outline:2px solid #000}
+  .gh{position:static}
+  .print-head h2{font-family:"Archivo",sans-serif;font-size:16px;margin:0}
+  .print-head p{margin:3px 0 9px;font-size:10px;color:#444}
+  .print-list{margin-top:10px;page-break-inside:avoid}
+  .print-list table{width:100%;border-collapse:collapse;font-size:9.5px}
+  .print-list th,.print-list td{border:1px solid #999;padding:3px 5px;text-align:left}
+  .print-list th{background:#eee}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PANTALLA 1 ============ -->
+<div id="pick">
+  <div class="pick-head"><div class="pick-in">
+    <p class="eyebrow">FCEyS · UNMdP · Segundo cuatrimestre 2026</p>
+    <h1>Armá tu cursada</h1>
+    <p>Elegí tu carrera, marcá las materias año por año y mirá cómo te queda la semana.</p>
+  </div></div>
+  <div class="pick-list" id="pickList"></div>
+  <div class="stamp"><div>
+    <b>Datos tomados de eco.mdp.edu.ar el viernes 7 de agosto de 2026.</b>
+    La facultad los publica como “en revisión y sujetos a modificaciones”: confirmá en
+    <a href="https://eco.mdp.edu.ar/horarios-de-cursada">el sitio de la facultad</a> antes de inscribirte por SIU-Guaraní.
+    <span class="det">Última actualización de cada página — 1º año: 04/08 · 2º año: 06/08 · 3º año: 06/08 · 4º año: 03/08 · 5º año: 03/08 · Electivas: 04/08 · Optativas: 06/08 · Requisitos: 06/08</span>
+  </div></div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <div class="topbar"><div class="topin">
+    <button class="chip-car" id="chipCar" onclick="askSwitch()">
+      <span class="ci" id="chipCi"></span>
+      <span class="t"><b id="chipNom"></b><span>2º cuat. 2026 · cambiar</span></span>
+      <span class="sw">⇄</span>
+    </button>
+    <div class="topstats">
+      <div class="stat"><b id="stMat">0</b><small>materias</small></div>
+      <div class="stat"><b id="stHrs">0h</b><small>semana</small></div>
+      <div class="stat" id="stClashWrap"><b id="stClash">0</b><small>choques</small></div>
+    </div>
+    <div class="topact">
+      <button class="btn hide-s" onclick="clearAll()">Vaciar</button>
+      <button class="btn primary" onclick="window.print()">Imprimir</button>
+    </div>
+  </div></div>
+
+  <div class="cols">
+    <!-- TABLERO (principal) -->
+    <section class="panel" id="tablero">
+      <div class="viewbar no-print">
+        <span class="lbl">Vista</span>
+        <div class="seg" id="seg">
+          <button data-v="grilla" aria-pressed="true">Semana</button>
+          <button data-v="dia" aria-pressed="false">Día</button>
+          <button data-v="lista" aria-pressed="false">Lista</button>
+        </div>
+      </div>
+      <div class="printonly print-head">
+        <h2 id="printTitle"></h2>
+        <p id="printMeta"></p>
+      </div>
+      <div id="gridwrap" class="scroller"><div class="grid" id="grid"></div></div>
+      <div id="mobileviews" style="display:none"></div>
+      <div id="empty" class="empty-note"><b>Tu semana está vacía</b>
+        Abrí “Materias” y recorré los años para armar el horario.</div>
+      <div class="nohours" id="nohours" hidden></div>
+      <div class="legend" id="legend"></div>
+      <div class="srcnote no-print">Fuente: <a href="https://eco.mdp.edu.ar/horarios-de-cursada">eco.mdp.edu.ar/horarios-de-cursada</a>
+        · datos relevados el 07/08/2026 · horarios sujetos a modificaciones.</div>
+      <div class="printonly print-list" id="printList"></div>
+    </section>
+
+    <!-- MATERIAS -->
+    <section class="panel" id="catalogo">
+      <div class="wiz-head">
+        <div class="wiz-top"><span class="wiz-step" id="wizStep"></span>
+          <span class="wiz-step" id="wizSel"></span></div>
+        <div class="wiz-title" id="wizTitle"></div>
+        <p class="wiz-sub" id="wizSub"></p>
+        <div class="bar"><span id="wizBar"></span></div>
+      </div>
+      <div class="steps" id="steps"></div>
+      <div class="search"><input id="q" type="search" placeholder="Buscar materia, código o docente…" aria-label="Buscar"></div>
+      <div id="list"></div>
+      <div class="wiz-foot">
+        <button class="btn wide" id="prev">← Anterior</button>
+        <button class="btn primary wide" id="next">Siguiente →</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="mobilebar"><div class="row">
+    <button class="tabbtn" id="tabMat" aria-selected="false" onclick="setTab('materias')">Materias</button>
+    <button class="tabbtn" id="tabTab" aria-selected="true" onclick="setTab('tablero')">Tablero<span class="n" id="tabN" hidden></span></button>
+  </div></div>
+</div>
+
+<!-- hoja de comisiones / modal -->
+<div class="mask" id="mask" hidden onclick="if(event.target===this)closeSheet()">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+"use strict";
+const DIAS=["Lu","Ma","Mi","Ju","Vi","Sa"];
+const DIAS_L=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const ORDEN=["1ro","2do","3ro","4to","5to","electiva","optativa","requisito"];
+const CATS={
+ "1ro":{label:"1º año",color:"var(--c-1ro)",sub:"Materias de primer año que se dictan este cuatrimestre."},
+ "2do":{label:"2º año",color:"var(--c-2do)",sub:"Materias de segundo año."},
+ "3ro":{label:"3º año",color:"var(--c-3ro)",sub:"Materias de tercer año."},
+ "4to":{label:"4º año",color:"var(--c-4to)",sub:"Materias de cuarto año."},
+ "5to":{label:"5º año",color:"var(--c-5to)",sub:"Materias de quinto año."},
+ "electiva":{label:"Electivas",color:"var(--c-electiva)",sub:"Electivas obligatorias. Elegí la de tu orientación."},
+ "optativa":{label:"Optativas",color:"var(--c-optativa)",sub:"Se eligen dentro de la orientación. Algunas se cursan en otras facultades."},
+ "requisito":{label:"Requisitos",color:"var(--c-requisito)",sub:"Idiomas, computación, prácticas y talleres. Ocupan horario aunque no sean materias del plan."}
+};
+const CARRERAS={
+ CP:{n:"Contador Público",c:"#17496B",g:"Grado"},
+ LA:{n:"Licenciatura en Administración",c:"#2A6F97",g:"Grado"},
+ LE:{n:"Licenciatura en Economía",c:"#1C5D82",g:"Grado"},
+ LT:{n:"Licenciatura en Turismo",c:"#3E7CB1",g:"Grado"},
+ PUE:{n:"Profesorado Universitario en Economía",c:"#6D3B96",g:"Grado"},
+ TUT:{n:"Tecnicatura Univ. en Turismo",c:"#0E7A69",g:"Tecnicaturas"},
+ TUC:{n:"Tecnicatura Univ. en Comercialización",c:"#0E7A69",g:"Tecnicaturas"},
+ TCE:{n:"Tecnicatura Univ. en Comercio Exterior",c:"#9A6410",g:"Tecnicaturas"},
+ TUCO:{n:"Tecnicatura Univ. Contable",c:"#9A6410",g:"Tecnicaturas"},
+ TPD:{n:"Tecnicatura Univ. en Periodismo Digital",c:"#A11744",g:"Tecnicaturas"}
+};
+
+/* ---------- datos ----------
+   materia: {i:id, c:código, n:nombre, y:año/categoría, car:"CP LA", o:orientación,
+             req:correlativas, ch:carga horaria, nota:aclaración general,
+             coms:[[comisión, docentes, "Lu 08:00-11:00 T|Ju 08:00-11:00 P", nota]]}
+   Horario vacío ("") = sin horario publicado.                                  */
+const M=[
+/* ===================== 1º AÑO ===================== */
+{i:"m103",c:"103",n:"Contabilidad I",y:"1ro",car:"CP LA LE TUCO PUE",coms:[
+ ["1","M. Juliano · N. León","Lu 08:00-11:00|Ju 08:00-11:00"],
+ ["2","N. Salomón · P. Martínez","Lu 08:00-11:00|Ju 08:00-11:00"],
+ ["3","J. López Domaica · C. Iacono","Lu 08:00-11:00|Ju 08:00-11:00"],
+ ["4","R. Aguilera · J. M. Sánchez","Lu 08:00-11:00|Ju 08:00-11:00"],
+ ["5","G. Comas · A. Velásquez","Lu 08:00-11:00|Ju 08:00-11:00"],
+ ["6","P. Capdeville · M. E. Ferreyra","Lu 14:30-17:30|Ju 14:30-17:30"],
+ ["7","F. Colaianni · F. Domínguez Marzano","Lu 14:30-17:30|Ju 14:30-17:30"],
+ ["11","D. Tagliaferri · M. Mendía · N. Wahnon","Lu 17:30-20:30|Ju 17:30-20:30"]]},
+
+{i:"m180",c:"180",n:"Historia Económica y Social I",y:"1ro",car:"CP LA LE LT PUE",coms:[
+ ["1","M. Piglia (T) · D. Garazi (P)","Lu 11:00-12:30 T|Ju 11:00-12:30 P"],
+ ["2","M. Piglia (T) · V. Pegoraro (P)","Lu 11:00-12:30 T|Ju 11:00-12:30 P"],
+ ["3","M. Piglia (T) · M. López (P)","Lu 11:00-12:30 T|Ju 11:00-12:30 P"],
+ ["4","A. Morea (T) · C. Hudson (P)","Lu 11:00-12:30 T|Ju 11:00-12:30 P"],
+ ["5","A. Morea (T) · M. Pozzoni (P)","Lu 11:00-12:30 T|Ju 11:00-12:30 P"],
+ ["50","A. Morea (T) · R. Tortorella (P)","Lu 11:00-12:30 T|Ju 11:00-12:30 P"],
+ ["6","D. Baino (T) · M. Pedetta (P)","Lu 13:00-14:30 T|Ju 13:00-14:30 P"],
+ ["7","D. Baino (T) · L. Gutiérrez (P)","Lu 13:00-14:30 T|Ju 13:00-14:30 P"],
+ ["8","D. Baino (T) · J. Gallardo (P)","Lu 13:00-14:30 T|Ju 13:00-14:30 P"],
+ ["9","Piglia / Morea (T) · A. Reclusa (P)","Lu 13:00-14:30 T|Ju 13:00-14:30 P"],
+ ["10","Piglia / Morea (T) · A. Giúdice (P)","Lu 13:00-14:30 T|Ju 13:00-14:30 P"],
+ ["11","R. Cutuli (T) · M. López Crespi (P)","Lu 20:30-22:00 T|Ju 20:30-22:00 P"],
+ ["12","R. Cutuli (T) · N. Perea (P)","Lu 20:30-22:00 T|Ju 20:30-22:00 P"]]},
+
+{i:"m205",c:"205",n:"Sociología",y:"1ro",car:"CP LA",coms:[
+ ["1","S. Lado / S. Aragón (T) · A. Grasso (P)","Vi 08:00-10:00","⚠ El sitio publica teórico y práctico en el mismo horario"],
+ ["2","S. Lado / S. Aragón (T) · A. Grasso (P)","Vi 08:00-10:00 T|Vi 10:00-12:00 P"],
+ ["3","S. Lado / S. Aragón (T) · A. Dupuy (P)","Vi 08:00-10:00 T|Vi 10:00-12:00 P"],
+ ["6","S. Aragón (T) · F. García (P)","Vi 15:30-17:30 P|Vi 17:30-19:30 T"],
+ ["11","S. Aragón (T) · A. Reclusa (P)","Vi 17:30-19:30 T|Vi 19:30-21:30 P"]]},
+
+{i:"m209",c:"209",n:"Matemática II",y:"1ro",car:"CP LA",coms:[
+ ["1","M. B. Álvarez (T) · L. Bianchetti · A. Erni (P)","Mi 08:00-10:00 T|Mi 10:00-13:00 P"],
+ ["2","P. Vigo (T) · J. Britos (P)","Mi 08:00-10:00 T|Mi 10:00-13:00 P"],
+ ["3","E. Román (P) · N. Primo (T)","Mi 08:00-11:00 P|Mi 11:00-13:00 T"],
+ ["6","J. Marrocci (T) · J. Ferrante · A. Di Marco (P)","Mi 12:30-15:30 P|Mi 15:30-17:30 T"],
+ ["11","P. Vigo (T) · P. R. Urra (P)","Ma 17:30-20:30 P|Mi 17:30-19:30 T"]]},
+
+{i:"m108",c:"108",n:"Matemática para Economistas I",y:"1ro",car:"LE PUE",coms:[
+ ["11","J. Marrocci (T) · L. Rodríguez (P)","Ma 17:30-20:30 P|Mi 17:30-20:30 T"]]},
+
+{i:"m158",c:"158",n:"Sociología Aplicada",y:"1ro",car:"LT",coms:[
+ ["6","B. Barbini (T) · M. Cacciutto (P)","Lu 15:30-17:30 T|Ma 15:30-17:30 P"],
+ ["7","B. Barbini (T) · A. M. Diez Alberdi (P)","Lu 15:30-17:30 T|Ma 15:30-17:30 P"],
+ ["8","B. Barbini (T) · A. Giménez (P)","Lu 15:30-17:30 T|Ma 15:30-17:30 P"]]},
+
+{i:"m216",c:"216",n:"El Arte en la Cultura",y:"1ro",car:"LT",coms:[
+ ["1","A. Romero Trucco (T) · S. Cuenca (P)","Ma 09:30-11:00 T|Ma 11:00-12:30 P"],
+ ["11","G. Schiavon (T) · A. Riquet (P)","Ma 17:30-19:00 T|Ma 19:00-20:30 P"]]},
+
+{i:"m104",c:"104",n:"Principios de Administración",y:"1ro",car:"LT TUT TCE TUCO",coms:[
+ ["6 a 8","Docentes de la cátedra","Lu 13:30-15:30|Mi 13:30-15:30 T|Ju 14:30-16:30 P"],
+ ["11 a 12","Docentes de la cátedra","Lu 19:30-21:30|Mi 20:30-22:30 T|Ju 19:30-21:30 P","Teórico virtual"]]},
+
+{i:"m114",c:"114",n:"Introducción a la Matemática",y:"1ro",car:"TUC TCE TUCO",coms:[
+ ["11","C. De Paolis · M. B. Álvarez","Ma 18:00-20:00|Mi 17:30-19:30"],
+ ["12cc","a designar · M. B. Álvarez","Ma 18:00-20:00|Mi 17:30-19:30"]]},
+
+{i:"m161",c:"161",n:"Introducción al Turismo",y:"1ro",car:"LT TUT",nota:"Cursado especial",coms:[
+ ["11cc","Docentes de la cátedra","Lu 13:30-15:30 P|Mi 13:30-15:30 T"],
+ ["15","Docentes de la cátedra","Lu 13:30-15:30 P|Mi 13:30-15:30 T"]]},
+
+{i:"m277a",c:"277",n:"Espacios Turísticos Mundiales",y:"1ro",car:"TUT",coms:[
+ ["7","G. Benseny · a designar","Ma 15:30-18:30 T|Vi 14:00-17:00 P"]]},
+{i:"m151",c:"151",n:"Estadística Aplicada",y:"1ro",car:"TUT",coms:[
+ ["12","G. Nuñez Fioramonti (T) · L. Bianchetti (P)","Ju 17:30-20:30 T|Vi 17:30-20:30 P"]]},
+
+{i:"m227a",c:"227",n:"Contabilidad General",y:"1ro",car:"TUC TCE",coms:[
+ ["11","P. Capdeville · J. López Domaica · V. Giai Levra","Ma 17:30-20:30|Vi 17:30-20:30"]]},
+{i:"m1080",c:"1080",n:"Administración de la Comercialización",y:"1ro",car:"TUC",coms:[
+ ["11","J. Brunatti · D. Alberti","Mi 18:00-21:00|Ju 18:00-21:00"]]},
+{i:"m1082",c:"1082",n:"Taller de Competitividad y Posicionamiento",y:"1ro",car:"TUC",coms:[
+ ["11","M. Dimarco · C. Gordóbil","Lu 19:30-21:30"]]},
+{i:"m1123",c:"1123",n:"Principios de Derecho Público",y:"1ro",car:"TCE",coms:[
+ ["11","M. A. Lucchesi · a designar","Lu 17:30-19:30|Ma 20:30-22:30"]]},
+{i:"m1092",c:"1092",n:"Introducción a los medios de comunicación",y:"1ro",car:"TPD",coms:[
+ ["11","A. Ves Lozada · M. Suárez","Ma 17:30-19:30|Vi 17:30-19:30"]]},
+{i:"m1104",c:"1104",n:"Tecnologías de la información",y:"1ro",car:"TPD",coms:[
+ ["11","R. M. Ordoñez · V. Riedel","Lu 19:30-21:30|Vi 19:30-21:30"]]},
+{i:"m1090",c:"1090",n:"Derecho y Políticas de Comunicación",y:"1ro",car:"TPD",coms:[
+ ["11","A. Rodríguez · M. Galaverna","Lu 17:30-19:30|Mi 18:30-20:30"]]},
+{i:"m340",c:"340",n:"Derecho Privado",y:"1ro",car:"TUCO",coms:[
+ ["11","Docentes de la cátedra","Lu 17:30-19:30|Vi 18:00-20:00"]]},
+
+/* ===================== 2º AÑO ===================== */
+{i:"m208",c:"208",n:"Microeconomía I",y:"2do",car:"CP LA LE PUE",coms:[
+ ["1","M. Berges (T) · L. Bianchetti (P)","Ma 08:00-11:00 T|Vi 08:00-11:00 P"],
+ ["2","J. A. Castro (T) · L. Echeverría (P)","Ma 08:00-11:00 T|Vi 08:00-11:00 P"],
+ ["3","A. González Barros (T) · M. S. Izzo (P)","Ma 08:00-11:00 T|Vi 08:00-11:00 P"],
+ ["6","S. Pesciarelli (T) · F. Larrazabal (P)","Ma 11:30-14:30 T|Vi 12:30-15:30 P"],
+ ["7","M. Morettini (T) · a designar (P)","Ma 11:30-14:30 T|Vi 12:30-15:30 P"],
+ ["11","M. V. Lacaze (T) · L. Echeverría (P)","Ma 16:30-19:30 T|Vi 17:30-20:30 P","Martes en Anexo Juan B. Justo 2550"]]},
+
+{i:"m210",c:"210",n:"Contabilidad II",y:"2do",car:"CP",coms:[
+ ["1","P. D. Izzo · J. M. Sasso","Lu 08:00-11:00|Mi 08:00-11:00"],
+ ["6","C. Casal · M. Pucchi","Lu 12:30-15:30|Mi 12:30-15:30"],
+ ["11","V. Giai Levra · N. Pérez","Lu 17:30-20:30|Mi 17:30-20:30"]]},
+
+{i:"m250",c:"250",n:"Estadística",y:"2do",car:"CP LA",coms:[
+ ["1","M. Gnecco (T) · M. Cala (P)","Ma 08:00-11:00 P|Ju 08:00-11:00 T"],
+ ["2","M. Gnecco (T) · L. Bianchetti (P)","Ma 11:00-14:00 P|Ju 08:00-11:00 T"],
+ ["3","M. Gnecco (T) · G. Conde (P)","Ma 11:00-14:00 P|Ju 08:00-11:00 T"],
+ ["6","J. M. Sasso (T) · F. Viejo (P)","Ma 14:30-17:30 P|Ju 14:30-17:30 T"],
+ ["7","J. M. Sasso (T) · M. D. Giménez (P)","Ma 14:30-17:30 P|Ju 14:30-17:30 T"],
+ ["11","M. Morettini (T) · Y. Lombardi (P)","Ma 19:30-22:30 P|Ju 17:30-20:30 T","Jueves en Anexo Juan B. Justo 2550"]]},
+
+{i:"m226",c:"226",n:"Valuación y Exposición Contable",y:"2do",car:"LA",coms:[
+ ["1","A. Musticchio (T) · D. Suffedrini (P)","Lu 08:00-12:00 T|Mi 08:00-12:30 P"],
+ ["11","L. Barbano (T) · M. Basualdo (P)","Lu 17:30-20:30 T|Mi 17:30-20:30 P","Práctico en Anexo Juan B. Justo 2550"]]},
+
+{i:"m206",c:"206",n:"Estadística Metodológica",y:"2do",car:"LE PUE",coms:[
+ ["11","M. Morettini (T) · V. Tomatis (P)","Lu 17:30-20:30 T|Mi 17:30-20:30 P"]]},
+
+{i:"m218",c:"218",n:"Teoría Social y Política",y:"2do",car:"LE PUE TPD",coms:[
+ ["6","C. Luna (T) · T. Guajardo Gaitán (P)","Mi 20:30-22:30 T|Ju 14:30-17:30 P"],
+ ["11","C. Luna (T) · F. García (P)","Mi 20:30-22:30 T|Ju 17:30-20:30 P"]]},
+
+{i:"m277",c:"277",n:"Espacios Turísticos Mundiales",y:"2do",car:"LT",coms:[
+ ["6","G. Benseny · V. Latorre (T) · N. Padilla y otros (P)","Ma 15:30-18:30 T|Vi 14:00-17:00 P","Teórico virtual · práctico presencial"]]},
+{i:"m227",c:"227",n:"Contabilidad General",y:"2do",car:"LT",coms:[
+ ["11","S. Gorosito (T) · A. Rajavitsky (P)","Lu 17:30-20:30 P|Mi 17:30-20:30 T"]]},
+{i:"m251",c:"251",n:"Estadística Aplicada",y:"2do",car:"LT TUC TCE",coms:[
+ ["7","G. Nuñez Fioramonti (T) · G. Conde (P)","Ju 17:30-20:30 T|Vi 17:30-20:30 P","Viernes en Anexo Juan B. Justo 2550"],
+ ["11","G. Nuñez Fioramonti (T) · Y. Lombardi (P)","Ju 17:30-20:30 T|Vi 17:30-20:30 P"],
+ ["13","G. Nuñez Fioramonti (T) · G. Conde (P)","Ju 17:30-19:30 T|Vi 17:30-20:30 P","Viernes en Anexo Juan B. Justo 2550"]]},
+
+{i:"m235",c:"235",n:"Alojamiento y Recreación",y:"2do",car:"TUT",coms:[
+ ["11","A. M. Diez Alberdi · C. Pallante · V. Belmonte","Ma 17:30-19:30 T|Ju 17:30-19:30 P"]]},
+{i:"m237",c:"237",n:"Turismo y Cultura",y:"2do",car:"TUT",coms:[
+ ["11","E. Marín (T) · V. Latorre · E. Francomano (P)","Ma 19:30-21:30 T|Ju 19:30-21:30 P"]]},
+{i:"m2002",c:"2002",n:"Animación Sociocultural",y:"2do",car:"TUT",coms:[
+ ["11","M. J. López","Lu 15:00-17:00|Vi 17:30-19:30","Viernes en Anexo Salta 3374"]]},
+{i:"m1085",c:"1085",n:"Comunicación y Medios",y:"2do",car:"TUC",coms:[
+ ["11","R. Curri · M. V. Feü","Lu 17:30-19:30|Ma 17:30-19:30","Martes en Anexo Juan B. Justo 2550"]]},
+{i:"m1083",c:"1083",n:"Gestión de Productos y Servicios",y:"2do",car:"TUC",coms:[
+ ["11","M. Archuby · a designar","Lu 19:30-21:30|Mi 17:30-19:30"]]},
+{i:"m1112",c:"1112",n:"Régimen Aduanero",y:"2do",car:"TCE",coms:[
+ ["11","M. M. Bonifasín · M. P. Rey Méndez","Ma 17:30-19:30|Mi 17:30-19:30","Miércoles virtual"]]},
+{i:"m1114",c:"1114",n:"Operatoria del Comercio Exterior",y:"2do",car:"TCE",coms:[
+ ["11","M. M. Bonifasín · M. P. Rey Méndez","Lu 19:30-22:30|Ma 19:30-22:30","Lunes virtual"]]},
+{i:"m3005",c:"3005",n:"Elementos de costos",y:"2do",car:"TUCO",coms:[
+ ["11","Docentes de la cátedra","Lu 18:30-21:30|Vi 18:30-21:30","Viernes virtual"]]},
+{i:"m3000",c:"3000",n:"Nociones de Estadística y de Cálculo Financiero",y:"2do",car:"TUCO",coms:[
+ ["11","A. Busetto · O. de Felipe · G. Conde","Ma 19:30-22:30|Ju 19:30-22:30"]]},
+{i:"m3003",c:"3003",n:"Entidades sin fines de lucro",y:"2do",car:"TUCO",coms:[
+ ["11","C. Morasso · a designar","Mi 17:30-21:30"]]},
+{i:"m1099",c:"1099",n:"Taller de periodismo gráfico",y:"2do",car:"TPD",coms:[
+ ["11","A. Marquestau · L. Alarcón","Ma 18:00-22:00"]]},
+{i:"m1098",c:"1098",n:"Taller de contenidos en redes sociales",y:"2do",car:"TPD",coms:[
+ ["11","J. Di Bartolo · N. Mondino","Lu 17:00-19:00|Vi 17:30-19:30","Ambas clases virtuales"]]},
+{i:"m1106",c:"1106",n:"Creación de Empresas",y:"2do",car:"TPD",coms:[
+ ["11","L. Barilaro","Mi 17:30-19:30|Ju 19:30-21:30"]]},
+{i:"m1108",c:"1108",n:"Opinión Pública",y:"2do",car:"TPD",coms:[
+ ["11","G. Sapienza · F. Alonso Firmarini · M. Aracena","Lu 19:30-21:30|Mi 19:30-21:30","Lunes virtual"]]},
+
+/* ===================== 3º AÑO ===================== */
+{i:"m401",c:"401",n:"Costos",y:"3ro",car:"CP",coms:[
+ ["1","A. Busetto (T) · M. Rodríguez (P)","Lu 08:00-11:00|Mi 08:00-11:00"],
+ ["2","A. Busetto (T) · G. Costa (P)","Lu 08:00-11:00|Mi 08:00-11:00"],
+ ["11","A. Narvarte (T) · G. González (P)","Lu 16:30-19:30 T|Mi 17:30-20:30 P"],
+ ["12","G. Comas (T) · S. Di Marco (P)","Lu 16:30-19:30 T|Mi 17:30-20:30 P"]]},
+
+{i:"m349cp",c:"349",n:"Economía y Organización del Sector Público",y:"3ro",car:"CP",coms:[
+ ["1","S. Fernández / F. Hammond (T) · F. Colaianni (P)","Lu 11:00-13:30 T|Ma 09:30-12:30 P"],
+ ["11","S. Fernández / F. Hammond (T) · N. Druck · S. Hernández (P)","Lu 19:30-22:00 T|Ju 16:30-19:30 P"]]},
+
+{i:"m503",c:"503",n:"Sociedades",y:"3ro",car:"CP",coms:[
+ ["1","M. Barrau · A. Saravia (T) · G. Trapani · J. Moriondo (P)","Ju 19:30-21:00 T|Vi 09:30-11:30 P","Teórico virtual"],
+ ["6","M. Barrau · A. Saravia (T) · F. Álvarez Larrondo · D. Blanco (P)","Ju 19:30-21:00 T|Vi 15:00-17:30 P","Teórico virtual"],
+ ["11","M. Barrau · A. Saravia (T) · D. Basso · C. Cifuentes (P)","Ju 19:30-21:00 T|Vi 17:30-20:00 P","Teórico virtual"]]},
+
+{i:"m201cp",c:"201",n:"Metodología de las Ciencias Sociales",y:"3ro",car:"CP",coms:[
+ ["1","L. Rech (P) · N. Montes (T)","Ma 08:00-09:30 P|Mi 15:30-17:00 T"],
+ ["6","A. Auer (P) · N. Montes (T)","Ma 13:30-15:00 P|Mi 15:30-17:00 T"],
+ ["7","A. Auer (P) · N. Montes (T)","Ma 13:30-15:00 P|Mi 15:30-17:00 T"],
+ ["8","E. Aspiazu (P) · N. Montes (T)","Ma 16:00-17:30 P|Mi 15:30-17:00 T"],
+ ["9","E. Aspiazu (P) · N. Montes (T)","Ma 16:00-17:30 P|Mi 15:30-17:00 T"],
+ ["11","F. Baez (P) · N. Montes (T)","Ma 17:30-19:00 P|Mi 15:30-17:00 T"]]},
+
+{i:"m333",c:"333",n:"Costos para la Toma de Decisiones",y:"3ro",car:"LA",coms:[
+ ["11","A. Busetto · V. Sanci","Ma 16:30-19:30|Ju 16:30-19:30"]]},
+{i:"m381",c:"381",n:"Investigación de Operaciones en Administración",y:"3ro",car:"LA",coms:[
+ ["11","M. M. Urriza (P) · V. Fasciglione (T)","Lu 17:30-19:30 P|Mi 19:30-21:30 T","Teórico virtual"]]},
+{i:"m348",c:"348",n:"Finanzas y Organización del Sector Público",y:"3ro",car:"LA",coms:[
+ ["11","M. Pérez Rojas (T) · S. Fernández (P)","Mi 17:30-19:30 P|Ju 19:30-21:30 T","Práctico virtual"]]},
+
+{i:"m499",c:"499",n:"Ética y Responsabilidad Social",y:"3ro",car:"LE PUE LA",coms:[
+ ["6","L. Burket (T) · M. Mackenzie (P)","Ma 15:30-17:30"],
+ ["11","L. Burket (T) · A. Leis (P)","Ma 20:00-22:00","Aula Maggi"],
+ ["12","L. Burket (T) · A. Leis (P)","Ma 20:00-22:00","Comisión de LA · Aula Maggi"]]},
+
+{i:"m113",c:"113",n:"Teoría del Turismo y la Recreación",y:"3ro",car:"LT",coms:[
+ ["11","M. Bertoni (T) · M. J. López · L. Lewler · J. Testa (P)","Lu 18:00-21:00 P|Mi 17:30-20:30 T","Práctico en Aula Bicentenario (Exactas)"]]},
+{i:"m325",c:"325",n:"Organización de Alojamiento y Recreación",y:"3ro",car:"LT",coms:[
+ ["11","A. M. Diez Alberdi · C. Pallante · V. Belmonte","Ma 17:30-19:30|Ju 17:30-19:30"]]},
+{i:"m207",c:"207",n:"Recursos Culturales",y:"3ro",car:"LT",coms:[
+ ["6","A. L. Mendes · E. Francomano (P) · V. Latorre · E. Marín","Ma 15:30-17:30|Ju 15:30-17:30"],
+ ["11","A. L. Mendes · E. Francomano (P) · E. Marín (T)","Ma 19:30-21:30|Ju 19:30-21:30"]]},
+{i:"m465",c:"465",n:"Psicología de grupos",y:"3ro",car:"LT",coms:[
+ ["11","R. Veltri (P) · N. Idone (T)","Lu 16:00-18:00 P|Vi 17:30-19:30 T"]]},
+
+{i:"m448",c:"448",n:"Macroeconomía II",y:"3ro",car:"LE",coms:[
+ ["11","R. M. Ortea · R. Panza","Lu 17:30-19:30|Mi 19:30-22:30"]]},
+{i:"m346",c:"346",n:"Microeconomía II",y:"3ro",car:"LE",coms:[
+ ["11","L. Echeverría · M. Berges","Ma 16:30-19:30|Ju 16:30-19:30"]]},
+{i:"m302",c:"302",n:"Estadística para Economistas",y:"3ro",car:"LE",coms:[
+ ["11","M. Fernández · M. Morettini · W. F. Ferreyra","Lu 19:30-21:30 P|Mi 17:30-19:30 T|Ju 19:30-21:30 P"]]},
+{i:"m419b",c:"419",n:"Economía Política — versión listada en 3º",y:"3ro",car:"LE PUE",
+ nota:"⚠ El sitio la publica en 3º y en 4º con días distintos. Confirmá cuál rige.",coms:[
+ ["11","M. Garrote López · M. Gallo","Ju 19:30-21:30|Vi 17:30-19:30","Viernes en Anexo Salta 3374"]]},
+
+{i:"m1089",c:"1089",n:"Planificación y Control Comercial",y:"3ro",car:"TUC",coms:[
+ ["11","M. Á. Sarasa · G. Costa","Ma 17:30-19:30|Ju 17:30-19:30"]]},
+{i:"m571t",c:"571",n:"Investigación de Mercados",y:"3ro",car:"TUC",coms:[
+ ["11","M. Archuby · a designar","Lu 17:30-19:30|Vi 19:30-21:30","Viernes en Anexo Salta 3374"]]},
+{i:"m1088",c:"1088",n:"Seminario de Práctica Profesional",y:"3ro",car:"TUC",coms:[
+ ["11","J. Brunatti","Ma 19:30-21:30|Ju 19:30-21:30"]]},
+{i:"m1113",c:"1113",n:"Marketing Internacional",y:"3ro",car:"TCE",coms:[
+ ["11","V. Porta · E. Torre","Ma 19:30-21:30|Ju 19:30-21:30"]]},
+{i:"m1118",c:"1118",n:"Seminario de Práctica Profesional",y:"3ro",car:"TCE",coms:[
+ ["11","W. Borkowsky","Lu 17:30-20:30|Vi 17:00-20:00","Lunes en Aula C (Exactas) · viernes en Anexo Salta 3374"]]},
+{i:"m1122",c:"1122",n:"Internacionalización de Pymes Regionales",y:"3ro",car:"TCE",coms:[
+ ["11","L. Diez y González · J. M. Sumay","Ma 17:30-19:30|Vi 20:00-22:00","Viernes en Anexo Salta 3374"]]},
+{i:"m341",c:"341",n:"Turismo de Reuniones",y:"3ro",car:"TUT",coms:[
+ ["11","A. Wasserman · A. Ricquert","Mi 17:30-21:30"]]},
+{i:"m2004",c:"2004",n:"Sector Público y Turismo",y:"3ro",car:"TUT",coms:[
+ ["11","V. Martens","Ju 17:30-21:30"]]},
+{i:"m2005",c:"2005",n:"Práctica Profesional Técnica II",y:"3ro",car:"TUT",coms:[
+ ["11","S. Llull","Ma 18:00-20:00|Ju 15:00-17:00","Jueves virtual"]]},
+{i:"m284",c:"284",n:"Uso de Programas de Computación II",y:"3ro",car:"TUT",coms:[
+ ["11","S. Paroli","Lu 19:30-21:30"]]},
+{i:"m1107",c:"1107",n:"Las organizaciones asociativas y la economía solidaria",y:"3ro",car:"TPD",coms:[
+ ["11","A. Giudice · V. Giustina","Ma 17:30-19:30|Vi 19:30-21:30","Anexo Guido 3031"]]},
+{i:"m1109",c:"1109",n:"Diseño de Proyectos Digitales Colaborativos",y:"3ro",car:"TPD",coms:[
+ ["11","A. Rodríguez · A. M. Perissinotti","Ma 19:30-21:30|Vi 17:30-19:30","Anexo Guido 3031"]]},
+{i:"m1101",c:"1101",n:"Gestión de la Información en Red",y:"3ro",car:"TPD",coms:[
+ ["11","G. Coronello Aldao · M. P. Wagner","Lu 18:00-22:00"]]},
+{i:"m1102",c:"1102",n:"Seminario de Práctica Profesional",y:"3ro",car:"TPD",coms:[
+ ["11","M. Kobse · F. Bruno","Mi 17:30-20:30|Ju 17:30-20:30","Anexo Guido 3031"]]},
+{i:"m3002",c:"3002",n:"Nociones de administración financiera",y:"3ro",car:"TUCO",coms:[
+ ["11","P. Zambruno · G. Conde","Lu 17:30-21:30"]]},
+{i:"m3007",c:"3007",n:"Seminario de Prácticas Integradas",y:"3ro",car:"TUCO",coms:[
+ ["11","R. Aguilera","Ma 18:30-21:30|Mi 17:30-20:30"]]},
+
+/* ===================== 4º AÑO ===================== */
+{i:"m527",c:"527",n:"Auditoría",y:"4to",car:"CP",coms:[
+ ["1","V. Román (P) · M. Galante (T)","Mi 07:30-10:30 P|Vi 08:00-11:30 T"],
+ ["6","F. García (P) · N. Facco (T)","Mi 14:30-17:30 P|Vi 14:00-17:30 T"],
+ ["11","M. K. Giovanetti (P) · M. González (T)","Mi 17:30-20:30 P|Vi 17:00-20:30 T"],
+ ["12","E. Iriarte (P) · C. A. Rumitti (T)","Mi 18:30-21:30 P|Vi 18:30-21:30 T"]]},
+{i:"m491",c:"491",n:"Elementos de Administración de Comercialización",y:"4to",car:"CP",
+ nota:"1er bimestre",coms:[
+ ["1","R. de Elorza (T) · N. Di Iorio (P)","Lu 19:30-21:30 T|Ju 10:30-12:30 P","Práctico virtual"],
+ ["11","R. de Elorza (T) · G. David (P)","Lu 19:30-21:30 T|Ju 19:30-21:30 P"]]},
+{i:"m490",c:"490",n:"Elementos de Administración de Personal",y:"4to",car:"CP",
+ nota:"2do bimestre",coms:[
+ ["6","A. Musticchio (T) · C. Pallante (P)","Lu 15:30-17:30 T|Ju 15:30-17:30 P"],
+ ["11","A. Musticchio (T) · G. Magnoler (P)","Lu 15:30-17:30 T|Ju 17:30-19:30 P"]]},
+{i:"m499cp",c:"499",n:"Ética y Responsabilidad Social",y:"4to",car:"CP",coms:[
+ ["6","L. Burket (T) · M. Mackenzie (P)","Ma 15:30-17:30"],
+ ["11","L. Burket (T) · A. Leis (P)","Ma 20:00-22:00","Aula Maggi"]]},
+
+{i:"m441",c:"441",n:"Administración de Operaciones",y:"4to",car:"LA",coms:[
+ ["11","D. Gómez González (T) · a designar (P)","Lu 19:30-21:30 T|Vi 17:30-19:30 P"]]},
+{i:"m437",c:"437",n:"Administración de la Comercialización",y:"4to",car:"LA",coms:[
+ ["11","R. de Elorza · M. E. Lacunza","Ju 17:30-20:30|Vi 19:30-22:30"]]},
+{i:"m442",c:"442",n:"Administración de RRHH",y:"4to",car:"LA",coms:[
+ ["11","a designar (T) · G. Mattio · R. Barbisan (P)","Lu 17:30-19:30 T|Mi 19:30-21:30 P"]]},
+{i:"m201la",c:"201",n:"Metodología de las Ciencias Sociales",y:"4to",car:"LA",coms:[
+ ["1","a designar (P) · N. Montes (T)","Ma 08:00-09:30 P|Mi 15:30-17:00 T"],
+ ["6","A. Auer (P) · N. Montes (T)","Ma 13:30-15:00 P|Mi 15:30-17:00 T"],
+ ["7","A. Auer (P) · N. Montes (T)","Ma 13:30-15:00 P|Mi 15:30-17:00 T"],
+ ["8","E. Aspiazu (P) · N. Montes (T)","Ma 16:00-17:30 P|Mi 15:30-17:00 T"],
+ ["9","E. Aspiazu (P) · N. Montes (T)","Ma 16:00-17:30 P|Mi 15:30-17:00 T"],
+ ["11","a designar (P) · N. Montes (T)","Ma 17:30-19:00 P|Mi 15:30-17:00 T"]]},
+
+{i:"m482",c:"482",n:"Gestión Pública del Turismo",y:"4to",car:"LT",coms:[
+ ["11","V. Mertens · Y. Corbo · A. Giménez","Ju 17:30-21:30"]]},
+{i:"m434",c:"434",n:"Gestión de Personal de Organizaciones Turísticas",y:"4to",car:"LT",coms:[
+ ["11","A. Musticchio (T) · C. Pallante (P)","Lu 17:30-19:30 T|Mi 19:30-21:30 P"]]},
+{i:"m483",c:"483",n:"Investigación Aplicada al Turismo",y:"4to",car:"LT",coms:[
+ ["11","B. Barbini · D. Castelucci","Ma 17:30-19:30|Ma 19:30-21:30"]]},
+{i:"m399",c:"399",n:"Inglés Técnico",y:"4to",car:"LT",coms:[
+ ["11","Di Virgilio · M. D'Anunzio","Lu 19:30-21:00|Vi 18:00-19:30","Ambas clases virtuales"]]},
+
+{i:"m419",c:"419",n:"Economía Política — versión listada en 4º",y:"4to",car:"LE PUE",
+ nota:"⚠ El sitio la publica en 3º y en 4º con días distintos. Confirmá cuál rige.",coms:[
+ ["11","M. Gallo · M. P. Acciarini","Lu 17:30-19:30|Ju 19:30-21:30"]]},
+{i:"m409",c:"409",n:"Política Económica I",y:"4to",car:"LE",coms:[
+ ["11","F. Graña · E. Actis Di Pasquale","Mi 16:30-18:30 T|Vi 17:30-19:30 T"]]},
+{i:"m410",c:"410",n:"Econometría I",y:"4to",car:"LE",coms:[
+ ["11","N. Liseras (T) · L. Marcel (P)","Ma 17:30-20:30 T|Mi 18:30-21:30 P"]]},
+{i:"m349",c:"349",n:"Economía y Organización del Sector Público",y:"4to",car:"LE PUE",coms:[
+ ["1","S. Fernández (T) · A. Ristol (P)","Lu 11:00-13:30 T|Ju 08:00-11:00 P"],
+ ["11","S. Fernández (T) · a designar (P)","Lu 19:30-22:00 T|Ju 16:30-19:30 P"]]},
+{i:"m1007",c:"1007",n:"Didáctica y Práctica de la Enseñanza II",y:"4to",car:"PUE",coms:[
+ ["11","M. Kap · A. Grasso","Vi 17:30-21:30"]]},
+
+/* ===================== 5º AÑO ===================== */
+{i:"m805",c:"805",n:"Práctica Profesional",y:"5to",car:"CP",coms:[
+ ["12","R. de Vega · E. Castro · M. Corbalán · G. Schoeder · H. Gomis · P. Porzio",
+  "Lu 17:30-19:30|Ma 17:30-19:30|Mi 17:30-19:30","Lunes en Anexo Juan B. Justo 2550"]]},
+{i:"m565",c:"565",n:"Creación de Empresas",y:"5to",car:"CP",coms:[
+ ["11","M. C. Pozzo · L. Barilaro","Lu 19:30-21:30|Ju 17:30-19:30","Lunes en Anexo Juan B. Justo 2550"]]},
+{i:"m509",c:"509",n:"Práctica Profesional en Turismo",y:"5to",car:"LT",coms:[
+ ["6","A. M. Diez Alberdi · V. Martens","Lu 18:00-20:00|Mi 18:00-20:00"]]},
+{i:"m583",c:"583",n:"Proyectos Turísticos",y:"5to",car:"LT",coms:[
+ ["11","A. Wasserman · N. Roldán · V. Faginas · A. Romero Trucco · A. Pérez Bellotto",
+  "Ma 17:30-20:30|Ju 17:30-20:30"]]},
+{i:"m520",c:"520",n:"Metodología de la Investigación Aplicada",y:"5to",car:"LE",coms:[
+ ["6","F. Baltar · S. Jasín · J. M. Fernández Albe","Ju 17:30-19:30"]]},
+
+/* ===================== ELECTIVAS OBLIGATORIAS ===================== */
+{i:"e560",c:"560",n:"Organización y Administración Financiera del Estado",y:"electiva",car:"CP",
+ o:"Gestión Pública",req:"349 · 460",ch:"64 h",coms:[
+ ["—","M. Pérez Rojas · Lazzeretti","Lu 19:30-21:30|Ju 17:30-19:30"]]},
+{i:"e510",c:"510",n:"Creación de Empresas",y:"electiva",car:"CP",
+ o:"Gestión de Org. de la Economía Regional",req:"430·425·490·491",ch:"64 h",coms:[
+ ["—","L. Barilaro · M. C. Pozzo","Lu 19:30-21:30|Ju 17:30-19:30","Lunes en Anexo Juan B. Justo 2550"]]},
+{i:"e504",c:"504",n:"Análisis y Evaluación de Proyectos",y:"electiva",car:"CP LA",
+ o:"Gestión Financiera",req:"430 / 314·208·435",ch:"64 h",coms:[
+ ["—","G. Blanco · P. Zambruno","Ju 17:30-20:30"]]},
+{i:"e550",c:"550",n:"Administración del Estado y Políticas Públicas",y:"electiva",car:"LA LE LT",
+ o:"Gestión Pública / Sector Público",req:"470 / 349 / 349·482",ch:"64 h",coms:[
+ ["—","N. Gentile · B. Perrota","Mi 18:00-20:00|Vi 17:30-19:30"]]},
+{i:"e565",c:"565",n:"Creación de Empresas",y:"electiva",car:"LA",
+ o:"Gestión de Org. de la Economía Regional",req:"435·437·441·442",ch:"64 h",coms:[
+ ["—","L. Barilaro · M. C. Pozzo","Lu 19:30-21:30|Ju 17:30-19:30","Lunes en Anexo Juan B. Justo 2550"]]},
+{i:"e570",c:"570",n:"Análisis Organizacional",y:"electiva",car:"LA LT",
+ o:"Gestión Estratégica / Sector Privado",req:"435·437·441·442 / 432·433·434",ch:"64 h",coms:[
+ ["—","J. Teyseyre · P. Mantek","Vi 17:00-19:30"]]},
+{i:"e571",c:"571",n:"Investigación de Mercados",y:"electiva",car:"LA",
+ o:"Comercialización",req:"201 · 437",ch:"64 h",nota:"Cupo 35 · cursada híbrida, inicio presencial",coms:[
+ ["—","D. Alberti","Ma 17:30-21:30"]]},
+{i:"e549",c:"549",n:"Teoría de la Firma y de la Organización Industrial",y:"electiva",car:"LE",
+ o:"Economía de Empresas",req:"409",ch:"64 h",coms:[
+ ["—","F. Graña · D. Calá · L. Mauro","Ma 18:00-20:00|Vi 17:00-19:00"]]},
+
+/* ===================== OPTATIVAS ===================== */
+{i:"o973",c:"973",n:"Análisis de la coyuntura macroeconómica",y:"optativa",car:"LE",
+ o:"Ec. de Empresas · Estado y PP",req:"418·409·349·410",ch:"64 h",
+ nota:"Acredita horas de investigación · cupo mínimo 5",coms:[
+ ["—","M. V. Lacaze","Vi 19:30-21:30|Sa 09:00-12:00"]]},
+{i:"o868",c:"868",n:"Econometría II",y:"optativa",car:"LE",
+ o:"Ec. de Empresas · Estado y PP",req:"410",ch:"64 h",nota:"Acredita Taller de uso de programas",coms:[
+ ["—","N. Liseras","Mi 15:30-17:30|Ju 15:30-17:30"]]},
+{i:"o685",c:"685",n:"Creación de empresas",y:"optativa",car:"LE LA LT PUE",
+ o:"varias orientaciones",req:"408 / 435·437·441·442 / 432·433·434",ch:"64 h",nota:"Cupo 50",coms:[
+ ["—","L. Barilaro","Lu 19:30-21:30|Ju 17:30-19:30","Lunes en Anexo Juan B. Justo 2550"]]},
+{i:"o802",c:"802",n:"Economía social y solidaria para el desarrollo regional",y:"optativa",
+ car:"CP LA LE LT PUE",o:"varias orientaciones",req:"208·314 / 324",ch:"64 h",
+ nota:"Acredita horas de investigación · cupo 30",coms:[
+ ["—","S. Borgna · A. Giudice","Vi 14:30-17:30"]]},
+{i:"o974",c:"974",n:"Finanzas Siglo XXI",y:"optativa",car:"CP LA LE",
+ o:"varias orientaciones",req:"430 / 435 / 408·418",ch:"32 h",
+ nota:"Acredita horas de investigación · cupo 70",coms:[["—","M. González","Mi 18:30-20:30"]]},
+{i:"o708mt",c:"708",n:"Mercado de trabajo y relaciones laborales",y:"optativa",car:"CP LA LE PUE",
+ o:"varias orientaciones",req:"425·490 / 208·314",ch:"64 h",
+ nota:"Acredita horas de investigación · cupo 40",coms:[
+ ["—","E. Actis Di Pasquale","Lu 14:30-17:30"]]},
+{i:"o708mk",c:"708",n:"Taller sobre mercado de capitales",y:"optativa",car:"CP LA LE LT",
+ o:"varias orientaciones",req:"314·430 / 408·418 / 432",ch:"48 h",
+ nota:"Acredita horas de investigación",coms:[["—","P. Zambruno","Lu 19:30-21:30"]]},
+{i:"o649",c:"649",n:"Estructura económica mundial y argentina",y:"optativa",car:"CP LA LE LT",
+ o:"varias orientaciones",req:"314",ch:"32 h",nota:"Inicio 27/08/2026",coms:[
+ ["—","C. Malamud","Ju 15:30-17:30"]]},
+{i:"o860",c:"860",n:"Desarrollo económico y transición energética",y:"optativa",car:"CP LA",
+ o:"varias orientaciones",req:"314 · 348",ch:"32 h",coms:[["—","Stanley","Vi 17:00-20:30"]]},
+{i:"o846",c:"846",n:"Herramientas de cálculo financiero en la práctica profesional",y:"optativa",
+ car:"CP",o:"Gestión Pública",req:"424",ch:"32 h",nota:"A confirmar",coms:[
+ ["—","A. Bussetto","Mi 19:30-21:30"]]},
+{i:"o724",c:"724",n:"Gestión y costos para PyMEs",y:"optativa",car:"CP LA",
+ o:"Economía Regional",req:"330·401·490·491",ch:"32 h",nota:"Cupo 70",coms:[
+ ["—","Reynal O'Connor","Vi 17:30-20:30"]]},
+{i:"o896",c:"896",n:"Sector pesquero y organización industrial",y:"optativa",car:"CP LA",
+ o:"Ec. Regional · Gestión Estratégica",req:"314 · 208",ch:"32 h",
+ nota:"Acredita horas de investigación",coms:[["—","F. Baltar","Ma 14:30-17:30"]]},
+{i:"o683",c:"683",n:"Teoría de la firma y la organización industrial",y:"optativa",car:"LA PUE",
+ o:"Gestión Estratégica",req:"542 / 208·314",ch:"64 h",coms:[
+ ["—","F. Graña · L. Mauro","Ma 15:30-17:30|Vi 17:00-19:00"]]},
+{i:"o673",c:"673",n:"Psicología de grupos",y:"optativa",car:"LA",
+ o:"Gestión Estratégica · Comercialización",req:"380 · 437",ch:"64 h",nota:"Cupo 10",coms:[
+ ["—","N. Idone","Lu 16:00-18:00 P|Vi 17:30-19:30 T","Se cursa con 3º de LT"]]},
+{i:"o975",c:"975",n:"Gestión de productos y servicios",y:"optativa",car:"LA",
+ o:"Comercialización",req:"437",ch:"64 h",nota:"Cupo 10 · se cursa con 1º de TUC",coms:[
+ ["—","M. Archuby","Lu 19:30-21:30|Mi 17:30-19:30"]]},
+{i:"o976",c:"976",n:"Taller de competitividad y posicionamiento",y:"optativa",car:"LA",
+ o:"Comercialización",req:"437",ch:"32 h",nota:"Cupo 10 · se cursa con 1º de TUC",coms:[
+ ["—","M. Dimarco","Lu 19:30-21:30"]]},
+{i:"o672",c:"672",n:"Organizaciones de alojamiento y recreación",y:"optativa",car:"LA",
+ o:"Economía Regional",req:"380",ch:"64 h",nota:"Se cursa con 3º de LT",coms:[
+ ["—","A. M. Diez Alberdi · C. Pallante","Ma 17:30-19:30|Ju 17:30-19:30"]]},
+{i:"o687",c:"687",n:"Derecho societario",y:"optativa",car:"LA",o:"Gestión Estratégica",
+ req:"244",ch:"64 h",nota:"Se cursa con Sociedades, 3º de CP",coms:[
+ ["—","M. Barrau","Ju 19:30-21:00 T|Vi 17:30-20:00 P","Teórico virtual"]]},
+{i:"o748",c:"748",n:"Análisis Organizacional",y:"optativa",car:"LT",o:"Sector Público",
+ req:"432·433·434",ch:"64 h",coms:[["—","J. Teyseyre","Vi 17:00-19:30"]]},
+{i:"o842",c:"842",n:"Taller de turismo de reuniones",y:"optativa",car:"LT",o:"todas las orientaciones",
+ req:"841",ch:"32 h",nota:"Inicio 26/08/2026",coms:[["—","A. Wasserman","Mi 14:00-17:00"]]},
+{i:"o656",c:"656",n:"Turismo accesible",y:"optativa",car:"LT",o:"todas las orientaciones",
+ req:"325",ch:"32 h",coms:[["—","a designar","Mi 15:30-17:30"]]},
+{i:"o845",c:"845",n:"Turismo basado en la Naturaleza",y:"optativa",car:"LT",
+ o:"Sector Público · Ambiental",req:"112",ch:"32 h",nota:"Cupo 10",coms:[
+ ["—","Rodríguez","Ma 15:30-17:30"]]},
+{i:"o1030",c:"1030",n:"Administración del estado y políticas públicas",y:"optativa",car:"PUE",
+ req:"349",ch:"64 h",coms:[["—","N. Gentile","Mi 18:00-20:00|Vi 17:30-19:30"]]},
+{i:"o1042",c:"1042",n:"Metodología de la investigación aplicada",y:"optativa",car:"PUE",
+ req:"208·314·356",ch:"32 h",coms:[["—","F. Baltar","Ju 17:30-20:30"]]},
+{i:"o1037",c:"1037",n:"Sector pesquero y organización industrial",y:"optativa",car:"PUE",
+ req:"208·314",ch:"32 h",coms:[["—","F. Baltar","Ma 17:30-20:30"]]},
+{i:"o791",c:"791",n:"Economía política",y:"optativa",car:"CP LA",o:"Gestión Pública",
+ req:"314 · 208",ch:"64 h",nota:"Se cursa con 4º año de LE",coms:[["—","M. Gallo",""]]},
+{i:"o854",c:"854",n:"Análisis y evaluación de proyectos",y:"optativa",car:"CP LA",
+ o:"Gestión Pública",req:"208·314·430",ch:"64 h",nota:"Mismo horario que la electiva 504",coms:[
+ ["—","G. Blanco · P. Zambruno","Ju 17:30-20:30"]]},
+{i:"o709",c:"709",n:"Economía de la Producción",y:"optativa",car:"CP LA LE",
+ o:"Economía Regional · Ec. de Empresas",req:"208 · 330",ch:"90 h",
+ nota:"Se cursa en la Facultad de Ciencias Agrarias",coms:[["—","—",""]]},
+{i:"o742",c:"742",n:"Introducción a las ciencias políticas",y:"optativa",car:"CP LA LE",
+ o:"Gestión Pública · Estado y PP",req:"205·280·201 / 280·419",ch:"96 h",
+ nota:"Se cursa en la Facultad de Humanidades",coms:[["—","—",""]]},
+{i:"o744",c:"744",n:"Pensamiento social latinoamericano",y:"optativa",car:"CP LA LE",
+ o:"Gestión Pública · Estado y PP",req:"180 / 280·218",ch:"96 h",
+ nota:"Se cursa en la Facultad de Humanidades",coms:[["—","—",""]]},
+{i:"o743",c:"743",n:"Sociología del desarrollo",y:"optativa",car:"CP LA LE",
+ o:"Gestión Pública · Estado y PP",req:"208·349 / 280·348 / 556",ch:"96 h",
+ nota:"Se cursa en la Facultad de Humanidades",coms:[["—","—",""]]},
+{i:"o876",c:"876",n:"Diseño y evaluación de proyectos sociales",y:"optativa",car:"LA",
+ o:"Gestión Pública",req:"201",ch:"96 h",nota:"Se cursa en la Facultad de Humanidades",coms:[["—","—",""]]},
+{i:"o751",c:"751",n:"Marketing Industrial",y:"optativa",car:"LA",o:"Comercialización",
+ req:"437",ch:"80 h",nota:"Se cursa en la Facultad de Ingeniería",coms:[["—","—",""]]},
+{i:"o707",c:"707",n:"Historia de Mar del Plata, siglos XIX y XX",y:"optativa",car:"LT",
+ o:"todas las orientaciones",req:"113 · 483",ch:"86 h",
+ nota:"Se cursa en la Facultad de Humanidades",coms:[["—","—",""]]},
+{i:"o642",c:"642",n:"Seminario recursos oceánicos",y:"optativa",car:"LT",o:"Ambiental",
+ req:"112",ch:"96 h",nota:"Se cursa en la Facultad de Humanidades",coms:[["—","—",""]]},
+
+/* ===================== REQUISITOS CURRICULARES ===================== */
+{i:"r300",c:"300",n:"Nivel de Computación",y:"requisito",car:"CP LA LE LT PUE TUT TUC TCE TUCO TPD",
+ nota:"Horario: ver campus virtual · cupo 60 por comisión",coms:[
+ ["1","L. Fabiani",""],["2","A. Leis",""],["3","a designar",""],
+ ["4","E. Bassano",""],["5","D. Martínez",""]]},
+{i:"r1119",c:"1119",n:"Nivel de Computación — Sistema María",y:"requisito",car:"CP TCE",
+ nota:"Virtual · cupo 20 · requiere Régimen Aduanero aprobado · preinscripción por campus",coms:[
+ ["11","C. Capdevilla","Mi 17:30-19:45"]]},
+{i:"r595",c:"595",n:"Nivel de Inglés Técnico I",y:"requisito",car:"CP LA TUC",coms:[
+ ["6","Di Benedetto","Ma 15:30-17:30","Semipresencial · cupo 80"],
+ ["11","Di Benedetto","Ma 18:00-19:30","Virtual · Zoom y campus · cupo 30"]]},
+{i:"r599",c:"599",n:"Nivel de Inglés Técnico II",y:"requisito",car:"LE PUE",coms:[
+ ["6","Giuliano · Cotleroff","Ma 13:30-15:30|Ju 13:30-15:30","Presencial · cupo 50"]]},
+{i:"r597",c:"597",n:"Nivel de Inglés Técnico II",y:"requisito",car:"LT TUT",coms:[
+ ["6","Del Potro · D'Anunzio","Lu 14:00-15:30|Mi 11:00-12:30","Presencial · cupo 50"],
+ ["7","Di Virgilio · Del Potro","Lu 18:00-19:30|Mi 17:00-18:30","Virtual · cupo 25"]]},
+{i:"r2006",c:"2006",n:"Nivel de Portugués",y:"requisito",car:"TUT",coms:[
+ ["1","H. Navarrete","Lu 15:00-17:00|Vi 15:00-17:00","Virtual · cupo 20 · inicio 24/08/2026"]]},
+{i:"rpsc",c:"297/397/1052",n:"Prácticas Socio Comunitarias",y:"requisito",car:"CP LA LE LT PUE",
+ nota:"Requiere al menos 20 asignaturas aprobadas · cupo 28 por comisión",coms:[
+ ["6","C. Morasso","Ju 14:30-16:30"],
+ ["7","Governatori","Lu 15:30-17:30"],
+ ["8","E. Ferreyra","Mi 15:30-17:30"],
+ ["11","a confirmar","","Viernes, horario a confirmar"],
+ ["12","S. Borgna","","Viernes, horario a confirmar"]]},
+{i:"r299b",c:"299",n:"Taller Bejerman",y:"requisito",car:"CP",
+ nota:"Requiere 75% de avance de carrera · cupo 40",coms:[["11","P. Izzo","Vi 16:30-18:30"]]},
+{i:"r299u",c:"299",n:"Taller Uso de Programas de Computación",y:"requisito",car:"CP",
+ nota:"Virtual · requiere Impuestos I y Contabilidad III aprobadas",coms:[
+ ["12","O. de Felipe","Ju 17:30-19:30"]]},
+{i:"r3008",c:"3008",n:"Taller de liquidación de sueldos y jornales",y:"requisito",car:"CP TUCO",
+ nota:"Inicio a confirmar",coms:[["11","O. de Felipe","Vi 19:30-21:30"]]},
+{i:"r3009",c:"3009",n:"Taller de uso de aplicativos impositivos",y:"requisito",car:"CP TUCO",coms:[
+ ["11","J. M. Sánchez","Vi 17:30-20:30"]]},
+{i:"r283",c:"283",n:"Uso de programas de computación I",y:"requisito",car:"TUT",
+ nota:"Requiere Viajes y Transporte (391) aprobada · cupo 30 · horario: ver campus",coms:[
+ ["11","S. Llull",""]]},
+{i:"r287",c:"287",n:"Taller SABRE (reservas aéreas)",y:"requisito",car:"TUT",
+ nota:"Cupo 20 · horario: ver campus",coms:[["11","S. Llull",""]]}
+];
+
+/* ---------- utilidades ---------- */
+const mm=t=>(+t.slice(0,2))*60+(+t.slice(3,5));
+const hhmm=x=>String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+function parseS(str){
+  if(!str) return [];
+  return str.split("|").map(p=>{
+    const g=p.trim().match(/^(\w{2})\s+(\d{2}:\d{2})-(\d{2}:\d{2})(?:\s+([TP]))?$/);
+    return g?{d:g[1],a:g[2],b:g[3],t:g[4]||""}:null;
+  }).filter(Boolean);
+}
+/* índice: id de selección = materiaId + "::" + comisión */
+const IDX={};
+M.forEach(x=>{x.carr=x.car.split(" ");x.coms=x.coms.map(c=>({
+  k:c[0],doc:c[1]||"",s:parseS(c[2]||""),nota:c[3]||""}));IDX[x.i]=x;});
+
+/* ---------- estado ---------- */
+let carrera=null, paso=0, query="", vista="grilla", diaSel=0, tab="tablero";
+const sel=new Map();          /* materiaId -> comisión k */
+
+const deCarrera=cr=>M.filter(x=>x.carr.includes(cr));
+const pasos=()=>ORDEN.filter(c=>deCarrera(carrera).some(x=>x.y===c));
+const seleccionadas=()=>[...sel].map(([i,k])=>({x:IDX[i],c:IDX[i].coms.find(c=>c.k===k)}))
+                                 .filter(o=>o.x&&o.c);
+
+/* ---------- pantalla 1 ---------- */
+(function(){
+  const box=document.getElementById("pickList");let grupo="";
+  Object.entries(CARRERAS).forEach(([k,v])=>{
+    if(v.g!==grupo){grupo=v.g;box.insertAdjacentHTML("beforeend",`<h2>${grupo}</h2>`);}
+    const n=deCarrera(k).length;
+    const anios=ORDEN.filter(c=>c.endsWith("ro")||c.endsWith("do")||c.endsWith("to"))
+      .filter(c=>deCarrera(k).some(x=>x.y===c)).length;
+    box.insertAdjacentHTML("beforeend",
+      `<button class="carbtn" onclick="entrar('${k}')">
+        <span class="ci" style="background:${v.c}">${k}</span>
+        <span><span class="cn">${v.n}</span>
+        <span class="cs">${n} materias este cuatrimestre · ${anios} años con cursada</span></span>
+        <span class="ch">›</span></button>`);
+  });
+})();
+
+function entrar(k){
+  carrera=k;paso=0;query="";document.getElementById("q").value="";
+  document.body.classList.add("in-app");
+  setTab("tablero");renderAll();window.scrollTo(0,0);
+}
+
+/* ---------- cambio de carrera ---------- */
+function askSwitch(){
+  if(sel.size===0){volverAPick(false);return;}
+  openSheet(`<div class="grab"></div>
+    <div class="sheet-h"><b>Cambiar de carrera</b>
+      <span>Tenés ${sel.size} materias marcadas.</span></div>
+    <div class="modaltext">Si cursás dos carreras a la vez podés <b>mantener la selección</b>
+      y las materias que ya elegiste van a seguir en el tablero, con su carrera indicada.
+      Si preferís arrancar limpio, elegí empezar de cero.</div>
+    <div class="sheet-f">
+      <button class="btn wide" onclick="volverAPick(false)">Empezar de cero</button>
+      <button class="btn primary wide" onclick="volverAPick(true)">Mantener selección</button>
+    </div>`);
+}
+function volverAPick(mantener){
+  closeSheet();
+  if(!mantener) sel.clear();
+  document.body.classList.remove("in-app");
+  window.scrollTo(0,0);
+}
+
+/* ---------- hoja ---------- */
+function openSheet(html){
+  const mk=document.getElementById("mask");
+  document.getElementById("sheet").innerHTML=html;mk.hidden=false;
+  document.body.style.overflow="hidden";
+}
+function closeSheet(){
+  document.getElementById("mask").hidden=true;document.body.style.overflow="";
+}
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+
+/* ---------- conflictos ---------- */
+function conflictos(){
+  const bad=new Set(),act=seleccionadas();
+  for(let i=0;i<act.length;i++)for(let j=i+1;j<act.length;j++)
+    for(const p of act[i].c.s)for(const q of act[j].c.s)
+      if(p.d===q.d&&mm(p.a)<mm(q.b)&&mm(q.a)<mm(p.b)){
+        bad.add(act[i].x.i);bad.add(act[j].x.i);}
+  return bad;
+}
+function chocaCon(materiaId,com){
+  const otros=seleccionadas().filter(o=>o.x.i!==materiaId);
+  const ch=[];
+  for(const o of otros)for(const p of com.s)for(const q of o.c.s)
+    if(p.d===q.d&&mm(p.a)<mm(q.b)&&mm(q.a)<mm(p.b)&&!ch.includes(o.x.n)) ch.push(o.x.n);
+  return ch;
+}
+const fmt=s=>s.map(v=>`${v.d} ${v.a}–${v.b}${v.t?" ("+v.t+")":""}`).join(" · ");
+
+/* ---------- selector de comisión ---------- */
+function abrirComs(id){
+  const x=IDX[id],actual=sel.get(id);
+  const opts=x.coms.map(c=>{
+    const ch=chocaCon(id,c);
+    const est=!c.s.length?`<span class="st">sin horario</span>`
+      :ch.length?`<span class="st no">choca</span>`:`<span class="st ok">libre</span>`;
+    return `<button class="opt" onclick="elegirCom('${id}','${c.k.replace(/'/g,"\\'")}')">
+      <span class="radio ${actual===c.k?"on":""}"></span>
+      <span style="flex:1">
+        <span class="on1">${c.k==="—"?"Cursada única":"Comisión "+c.k}</span>
+        <span class="on2">${c.s.length?fmt(c.s):"Horario no publicado"}</span>
+        ${c.doc&&c.doc!=="—"?`<span class="on3">${c.doc}</span>`:""}
+        ${c.nota?`<span class="on3">${c.nota}</span>`:""}
+        ${ch.length?`<span class="on3" style="color:var(--alert)">Choca con ${ch.join(", ")}</span>`:""}
+      </span>${est}</button>`;}).join("");
+  openSheet(`<div class="grab"></div>
+    <div class="sheet-h"><b>${x.n}</b><span>Código ${x.c} · elegí una comisión</span></div>
+    <div class="sheet-b">${opts}</div>
+    <div class="sheet-f">
+      ${actual?`<button class="btn wide" onclick="quitar('${id}')">Quitar materia</button>`:""}
+      <button class="btn primary wide" onclick="closeSheet()">${actual?"Listo":"Cancelar"}</button>
+    </div>`);
+}
+function elegirCom(id,k){sel.set(id,k);closeSheet();renderAll();}
+function quitar(id){sel.delete(id);closeSheet();renderAll();}
+function toggleMateria(id){
+  const x=IDX[id];
+  if(sel.has(id)){sel.delete(id);renderAll();return;}
+  if(x.coms.length===1){sel.set(id,x.coms[0].k);renderAll();}
+  else abrirComs(id);
+}
+
+/* ---------- panel de materias ---------- */
+function tarjeta(x,bad,mostrarAnio){
+  const k=sel.get(x.i),com=k?x.coms.find(c=>c.k===k):null;
+  const cl=bad.has(x.i),una=x.coms.length===1;
+  const ch=com?chocaCon(x.i,com):[];
+  const otras=x.carr.filter(c=>c!==carrera);
+  return `<div class="mcard${k?" on":""}${cl?" clash":""}">
+    <div class="mtop">
+      <span class="box${k?" on":""}" role="checkbox" aria-checked="${!!k}" tabindex="0"
+        onclick="toggleMateria('${x.i}')"
+        onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleMateria('${x.i}')}"></span>
+      <div style="flex:1">
+        <div class="nm"><span class="cd">${x.c}</span>${x.n}</div>
+        <div class="mt">
+          ${mostrarAnio?`<span class="tg year">${CATS[x.y].label}</span>`:""}
+          ${x.o?`<span class="tg">${x.o}</span>`:""}
+          ${x.ch?`<span class="tg">${x.ch}</span>`:""}
+          ${x.req?`<span class="tg">Req ${x.req}</span>`:""}
+          ${otras.length?`<span class="tg car">también ${otras.join(" · ")}</span>`:""}
+        </div>
+        ${x.nota?`<div class="notee">${x.nota}</div>`:""}
+      </div>
+      <span class="count">${una?"1 comisión":x.coms.length+" comisiones"}</span>
+    </div>
+    ${una&&!k
+      ? `<button class="picker" onclick="toggleMateria('${x.i}')">
+           <span>${x.coms[0].s.length?fmt(x.coms[0].s):"Horario no publicado"}</span>
+           <span class="chev">agregar +</span></button>`
+      : k
+      ? `<button class="picker chosen${ch.length?" bad":""}" onclick="abrirComs('${x.i}')">
+           <span><span class="lbl">${com.k==="—"?"Cursada única":"Comisión "+com.k}</span>
+           <span class="hrs">${com.s.length?fmt(com.s):"Horario no publicado"}</span></span>
+           <span class="chev">${una?"quitar":"cambiar ▾"}</span></button>
+         ${ch.length?`<div class="warnline">Choca con ${ch.join(", ")}</div>`:""}`
+      : `<button class="picker" onclick="abrirComs('${x.i}')">
+           <span>Elegir comisión</span><span class="chev">▾</span></button>`}
+  </div>`;
+}
+
+function renderPanel(){
+  const P=pasos(),bad=conflictos(),L=document.getElementById("list");
+  if(paso>P.length-1)paso=Math.max(0,P.length-1);
+  const c=P[paso];
+  const cuenta=k=>deCarrera(carrera).filter(x=>x.y===k&&sel.has(x.i)).length;
+
+  document.getElementById("steps").innerHTML=P.map((k,i)=>{
+    const n=cuenta(k);
+    return `<button aria-current="${i===paso}" class="${n&&i!==paso?"done":""}" onclick="irA(${i})">
+      ${CATS[k].label}${n?`<span class="n">${n}</span>`:""}</button>`;}).join("");
+  document.getElementById("wizStep").textContent=`Paso ${paso+1} de ${P.length}`;
+  document.getElementById("wizSel").textContent=`${sel.size} marcadas`;
+  document.getElementById("wizTitle").innerHTML=`<i style="background:${CATS[c].color}"></i>${CATS[c].label}`;
+  document.getElementById("wizSub").textContent=CATS[c].sub;
+  document.getElementById("wizBar").style.width=((paso+1)/P.length*100)+"%";
+
+  if(query){
+    const res=deCarrera(carrera).filter(x=>
+      (x.n+" "+x.c+" "+(x.o||"")+" "+x.coms.map(cc=>cc.doc).join(" ")).toLowerCase().includes(query));
+    L.innerHTML=res.length?res.map(x=>tarjeta(x,bad,true)).join("")
+      :`<div class="stepempty"><b>Sin resultados</b>Probá con otro nombre, código o docente.</div>`;
+  }else{
+    const items=deCarrera(carrera).filter(x=>x.y===c);
+    L.innerHTML=items.length?items.map(x=>tarjeta(x,bad,false)).join("")
+      :`<div class="stepempty"><b>Nada en esta categoría</b>Esta carrera no dicta materias acá este cuatrimestre.</div>`;
+  }
+  document.getElementById("prev").disabled=paso===0;
+  const last=paso===P.length-1;
+  document.getElementById("next").disabled=last;
+  document.getElementById("next").textContent=last?"Listo ✓":"Siguiente →";
+}
+function irA(i){paso=i;query="";document.getElementById("q").value="";renderPanel();}
+
+/* ---------- tablero ---------- */
+function limites(){
+  let lo=8*60,hi=22*60+30;
+  seleccionadas().forEach(o=>o.c.s.forEach(s=>{
+    lo=Math.min(lo,Math.floor(mm(s.a)/60)*60);hi=Math.max(hi,Math.ceil(mm(s.b)/30)*30);}));
+  return {lo,slots:(hi-lo)/30};
+}
+const esCelular=()=>window.innerWidth<=1100;
+
+function renderGrid(){
+  const G=document.getElementById("grid"),bad=conflictos(),{lo,slots}=limites();
+  const H=slots*26;G.innerHTML="";
+  G.insertAdjacentHTML("beforeend",`<div class="gh"></div>`);
+  DIAS_L.forEach(d=>G.insertAdjacentHTML("beforeend",`<div class="gh">${d}</div>`));
+  let t=`<div class="times" style="height:${H}px">`;
+  for(let i=0;i<=slots;i++) if((lo+i*30)%60===0)
+    t+=`<div class="time-lbl" style="top:${i*26}px">${hhmm(lo+i*30)}</div>`;
+  G.insertAdjacentHTML("beforeend",t+`</div>`);
+  DIAS.forEach(dia=>{
+    let h=`<div class="day" style="height:${H}px">`;
+    for(let i=1;i<slots;i++) h+=`<div class="rule ${(lo+i*30)%60===0?"hour":""}" style="top:${i*26}px"></div>`;
+    const bl=[];
+    seleccionadas().forEach(o=>o.c.s.filter(s=>s.d===dia).forEach(s=>bl.push({o,s})));
+    bl.sort((a,b)=>mm(a.s.a)-mm(b.s.a));
+    bl.forEach(it=>{
+      const top=(mm(it.s.a)-lo)/30*26,ht=(mm(it.s.b)-mm(it.s.a))/30*26;
+      const ov=bl.filter(z=>mm(z.s.a)<mm(it.s.b)&&mm(it.s.a)<mm(z.s.b));
+      const idx=ov.indexOf(it),n=ov.length,w=100/n;
+      h+=`<div class="blk ${bad.has(it.o.x.i)?"conflict":""}" onclick="abrirComs('${it.o.x.i}')"
+        style="background:${CATS[it.o.x.y].color};top:${top}px;height:${ht-2}px;
+        left:calc(${idx*w}% + 3px);width:calc(${w}% - 6px)">
+        <b>${it.o.x.n}</b><span class="h">${it.s.a}–${it.s.b}${it.s.t?" ("+it.s.t+")":""}${
+          it.o.c.k!=="—"?" · C"+it.o.c.k:""}</span></div>`;
+    });
+    G.insertAdjacentHTML("beforeend",h+`</div>`);
+  });
+}
+function filasDia(dia){
+  const bl=[];
+  seleccionadas().forEach(o=>o.c.s.filter(s=>s.d===dia).forEach(s=>bl.push({o,s})));
+  bl.sort((a,b)=>mm(a.s.a)-mm(b.s.a));
+  return bl.map(it=>{
+    const cl=bl.some(z=>z!==it&&mm(z.s.a)<mm(it.s.b)&&mm(it.s.a)<mm(z.s.b));
+    return `<div class="arow"><div class="arail"><b>${it.s.a}</b>${it.s.b}</div>
+      <div class="acard ${cl?"cl":""}" style="border-left-color:${CATS[it.o.x.y].color}"
+        onclick="abrirComs('${it.o.x.i}')">
+      <div class="t">${it.o.x.n}</div>
+      <div class="m">${CATS[it.o.x.y].label}${it.o.c.k!=="—"?" · Com "+it.o.c.k:""}${
+        it.s.t?" · "+(it.s.t==="T"?"Teórico":"Práctico"):""}</div>
+      ${cl?`<div class="w">Se superpone con otra materia</div>`:""}</div></div>`;
+  }).join("");
+}
+function renderMovil(){
+  const box=document.getElementById("mobileviews");
+  if(vista==="dia"){
+    const tabs=DIAS.map((d,i)=>{
+      const n=seleccionadas().reduce((a,o)=>a+o.c.s.filter(s=>s.d===d).length,0);
+      return `<button aria-selected="${i===diaSel}" onclick="pickDay(${i})">${d}
+        <span class="pip ${n?"":"none"}"></span></button>`;}).join("");
+    box.innerHTML=`<div class="daytabs">${tabs}</div><div class="agenda">${
+      filasDia(DIAS[diaSel])||`<div class="free">Sin clases el ${DIAS_L[diaSel].toLowerCase()}.</div>`}</div>`;
+  }else{
+    box.innerHTML=`<div class="agenda">`+DIAS.map((d,i)=>{
+      const r=filasDia(d);return r?`<h3>${DIAS_L[i]}</h3>${r}`:"";}).join("")+`</div>`;
+  }
+}
+function pickDay(i){diaSel=i;renderMovil();}
+
+/* ---------- render general ---------- */
+function renderAll(){
+  if(!carrera)return;
+  const cv=CARRERAS[carrera];
+  document.getElementById("chipCi").textContent=carrera;
+  document.getElementById("chipCi").style.background=cv.c;
+  document.getElementById("chipNom").textContent=cv.n;
+
+  renderPanel();renderGrid();
+  const usarMovil=esCelular()&&vista!=="grilla";
+  document.getElementById("gridwrap").style.display=usarMovil?"none":"block";
+  document.getElementById("mobileviews").style.display=usarMovil?"block":"none";
+  if(usarMovil)renderMovil();
+
+  const act=seleccionadas(),bad=conflictos();
+  let mins=0;act.forEach(o=>o.c.s.forEach(s=>mins+=mm(s.b)-mm(s.a)));
+  const hs=(mins/60).toFixed(1).replace(".0","");
+  document.getElementById("stMat").textContent=act.length;
+  document.getElementById("stHrs").textContent=hs+"h";
+  document.getElementById("stClash").textContent=bad.size;
+  document.getElementById("stClashWrap").className="stat"+(bad.size?" bad":"");
+  document.getElementById("empty").hidden=act.length>0;
+  const tn=document.getElementById("tabN");
+  tn.hidden=!act.length;tn.textContent=act.length;
+
+  const sinH=act.filter(o=>!o.c.s.length),nh=document.getElementById("nohours");
+  nh.hidden=!sinH.length;
+  if(sinH.length) nh.innerHTML=`<b>Marcadas sin horario publicado</b>`+
+    sinH.map(o=>`<div>· <span class="mono">${o.x.c}</span> ${o.x.n}${
+      o.c.k!=="—"?" (Com "+o.c.k+")":""} — ${o.c.nota||o.x.nota||"consultar en la facultad"}</div>`).join("");
+
+  const usadas=[...new Set(act.map(o=>o.x.y))].sort((a,b)=>ORDEN.indexOf(a)-ORDEN.indexOf(b));
+  document.getElementById("legend").innerHTML=usadas.length
+    ? usadas.map(k=>`<span><i style="background:${CATS[k].color}"></i>${CATS[k].label}</span>`).join(""):"";
+
+  const carrs=[...new Set(act.flatMap(o=>o.x.carr.includes(carrera)?[carrera]:o.x.carr))];
+  document.getElementById("printTitle").textContent=
+    `Cursada 2º cuatrimestre 2026 · ${carrs.map(k=>CARRERAS[k].n).join(" + ")}`;
+  document.getElementById("printMeta").textContent=
+    `${act.length} materias · ${hs} h semanales`+(bad.size?` · ${bad.size} con superposición`:"")+
+    ` — datos de eco.mdp.edu.ar tomados el 07/08/2026, sujetos a modificaciones.`;
+  document.getElementById("printList").innerHTML=act.length
+    ? `<table><thead><tr><th>Cód</th><th>Asignatura</th><th>Año / categoría</th><th>Com</th>
+       <th>Días y horarios</th><th>Docentes</th><th>Notas</th></tr></thead><tbody>`+
+      act.map(o=>`<tr><td>${o.x.c}</td><td>${o.x.n}</td><td>${CATS[o.x.y].label}</td>
+        <td>${o.c.k}</td><td>${o.c.s.length?fmt(o.c.s):"sin horario"}</td>
+        <td>${o.c.doc}</td><td>${[o.x.nota,o.c.nota].filter(Boolean).join(" · ")}</td></tr>`).join("")+
+      `</tbody></table>`:"";
+}
+function clearAll(){sel.clear();renderAll();}
+function setTab(t){tab=t;
+  document.body.classList.remove("tab-materias","tab-tablero");
+  document.body.classList.add("tab-"+t);
+  document.getElementById("tabMat").setAttribute("aria-selected",t==="materias");
+  document.getElementById("tabTab").setAttribute("aria-selected",t==="tablero");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("q").oninput=e=>{query=e.target.value.toLowerCase();renderPanel();};
+document.getElementById("prev").onclick=()=>{if(paso>0){paso--;renderPanel();
+  document.getElementById("catalogo").scrollIntoView({behavior:"smooth",block:"start"});}};
+document.getElementById("next").onclick=()=>{if(paso<pasos().length-1){paso++;renderPanel();
+  document.getElementById("catalogo").scrollIntoView({behavior:"smooth",block:"start"});}};
+document.getElementById("seg").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  vista=b.dataset.v;
+  document.querySelectorAll("#seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  renderAll();};
+addEventListener("resize",()=>{if(carrera)renderAll();});
+document.body.classList.add("tab-tablero");
+</script>
+</body>
+</html>
