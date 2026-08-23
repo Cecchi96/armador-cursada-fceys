@@ -15,6 +15,7 @@
   --c-1ro:#3E7CB1; --c-2do:#2A6F97; --c-3ro:#1C5D82;
   --c-4to:#17496B; --c-5to:#6D3B96;
   --c-electiva:#0E7A69; --c-optativa:#9A6410; --c-requisito:#A11744;
+  --c-especial:#B0561B;
   --alert:#D0342C; --ok:#0E7A69; --slot:26px;
 }
 *{box-sizing:border-box}
@@ -457,7 +458,7 @@ body.in-app #app{display:block}
 "use strict";
 const DIAS=["Lu","Ma","Mi","Ju","Vi","Sa"];
 const DIAS_L=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-const ORDEN=["1ro","2do","3ro","4to","5to","electiva","optativa","requisito"];
+const ORDEN=["1ro","2do","3ro","4to","5to","electiva","optativa","requisito","especial"];
 const CATS={
  "1ro":{label:"1º año",color:"var(--c-1ro)",sub:"Materias de primer año que se dictan este cuatrimestre."},
  "2do":{label:"2º año",color:"var(--c-2do)",sub:"Materias de segundo año."},
@@ -466,7 +467,8 @@ const CATS={
  "5to":{label:"5º año",color:"var(--c-5to)",sub:"Materias de quinto año."},
  "electiva":{label:"Electivas",color:"var(--c-electiva)",sub:"Electivas obligatorias. Elegí la de tu orientación."},
  "optativa":{label:"Optativas",color:"var(--c-optativa)",sub:"Se eligen dentro de la orientación. Algunas se cursan en otras facultades."},
- "requisito":{label:"Requisitos",color:"var(--c-requisito)",sub:"Idiomas, computación, prácticas y talleres. Ocupan horario aunque no sean materias del plan."}
+ "requisito":{label:"Requisitos",color:"var(--c-requisito)",sub:"Idiomas, computación, prácticas y talleres. Ocupan horario aunque no sean materias del plan."},
+ "especial":{label:"Cursados especiales",color:"var(--c-especial)",sub:"Re-cursadas del 2do cuatrimestre para quienes ya cursaron la materia. Casi todas piden requisitos y tienen cupo: confirmá en el campus virtual. Introducción a la Matemática (114) e Introducción al Turismo (161) también tienen cursado especial y figuran en 1º año."}
 };
 const CARRERAS={
  CP:{n:"Contador Público",c:"#17496B",g:"Grado"},
@@ -478,7 +480,8 @@ const CARRERAS={
  TUC:{n:"Tecnicatura Univ. en Comercialización",c:"#0E7A69",g:"Tecnicaturas"},
  TCE:{n:"Tecnicatura Univ. en Comercio Exterior",c:"#9A6410",g:"Tecnicaturas"},
  TUCO:{n:"Tecnicatura Univ. Contable",c:"#9A6410",g:"Tecnicaturas"},
- TPD:{n:"Tecnicatura Univ. en Periodismo Digital",c:"#A11744",g:"Tecnicaturas"}
+ TPD:{n:"Tecnicatura Univ. en Periodismo Digital",c:"#A11744",g:"Tecnicaturas"},
+ TGU:{n:"Tecnicatura en Gestión Universitaria",c:"#B0561B",g:"Tecnicaturas"}
 };
 
 /* ---------- datos ----------
@@ -983,7 +986,66 @@ const M=[
  nota:"Requiere Viajes y Transporte (391) aprobada · cupo 30 · martes, horario en el campus virtual",coms:[
  ["11","S. Llull",""]]},
 {i:"r287",c:"287",n:"Taller SABRE (reservas aéreas)",y:"requisito",car:"TUT",
- nota:"Cupo 20 · jueves, horario en el campus virtual",coms:[["11","S. Llull",""]]}
+ nota:"Cupo 20 · jueves, horario en el campus virtual",coms:[["11","S. Llull",""]]},
+/* ===================== CURSADOS ESPECIALES ===================== */
+{i:"x101",c:"101",n:"Introducción a la Economía",y:"especial",car:"CP LA LE LT PUE TUT TUC TCE TUCO TPD",
+ nota:"Cupo 150 · inicio 24/08/2026 · requisitos: ver campus virtual",coms:[
+ ["1cc","P. Quiroga · A. L. Catelén","Ma 08:00-11:00|Vi 08:00-11:00"]]},
+{i:"x102",c:"102",n:"Matemática I",y:"especial",car:"CP LA LE PUE",
+ nota:"Sin cupo · inicio 26/08/2026 · matricular en el aula “Matemática I segundo cuatrimestre”",coms:[
+ ["1cc","M. García Boviero · R. Ojer (P) · N. Llodra Schat (T)","Mi 08:00-10:00 P|Mi 10:00-12:00 T"],
+ ["6cc","R. Ojer (T) · V. Fanovich (P)","Mi 13:00-15:00 T|Mi 15:00-17:00 P"],
+ ["7cc","E. Martínez Canto (T) · A. Sasso (P)","Mi 15:00-17:00 T|Mi 17:00-19:00 P"]]},
+{i:"x1091",c:"1091",n:"Teoría de la Comunicación",y:"especial",car:"TPD",
+ nota:"Inicio 24/08/2026",coms:[
+ ["11cc","S. Bianchini · A. Contessi","Lu 15:30-17:30|Mi 15:30-17:30"]]},
+{i:"x314",c:"314",n:"Macroeconomía I",y:"especial",car:"CP LA LT PUE",
+ nota:"Sin cupo · inicio 24/08/2026 · requiere haber rendido al menos un parcial en la cursada regular",coms:[
+ ["6cc","Docentes de la cátedra","Lu 14:30-17:30|Vi 14:30-17:30"]]},
+{i:"x308",c:"308",n:"Funciones Organizacionales",y:"especial",car:"CP LA LT PUE",
+ nota:"Cupo 50 · inicio 02/09/2026 · requiere haber rendido los dos parciales en la cursada regular",coms:[
+ ["6cc","Docentes de la cátedra","Mi 15:30-17:30"]]},
+{i:"x330",c:"330",n:"Sistema de Información",y:"especial",car:"CP LA",
+ nota:"Inicio a confirmar · requiere haber rendido los parciales o recuperatorios del 1er cuatrimestre",coms:[
+ ["6cc","Docentes de la cátedra","Mi 15:00-17:00"]]},
+{i:"x380",c:"380",n:"Comportamiento Organizacional",y:"especial",car:"CP LA TUC",
+ nota:"Inicio 28/10/2026 · requisitos: ver campus virtual",coms:[
+ ["6cc","Docentes de la cátedra","Ma 14:00-17:30 T|Vi 14:30-16:00 P","Teóricas presenciales · prácticas virtuales"]]},
+{i:"x402",c:"402",n:"Contabilidad III",y:"especial",car:"CP LA",
+ nota:"Cupo 40 · inicio 15/09/2026 · requiere haber rendido los parciales o recuperatorios del 1er cuatrimestre",coms:[
+ ["11cc","Docentes de la cátedra","Ma 18:00-21:00","Presencial"]]},
+{i:"x424",c:"424",n:"Matemática Financiera",y:"especial",car:"CP LA LE",
+ nota:"Cupo 50 · inicio 07/09/2026 · para quienes rindieron los parciales o recuperatorios y los desaprobaron",coms:[
+ ["11cc","Docentes de la cátedra","Lu 19:30-22:00","Virtual"]]},
+{i:"x425",c:"425",n:"Derecho del Trabajo y la Seguridad Social",y:"especial",car:"CP LA TUCO",
+ nota:"Cupo 60 · inicio a confirmar · requiere NO haber cursado durante el 1er cuatrimestre",coms:[
+ ["11cc","Docentes de la cátedra","Ma 19:30-21:30|Vi 20:30-22:30"]]},
+{i:"x430",c:"430",n:"Análisis Económico y Financiero",y:"especial",car:"CP",
+ nota:"Inicio 03/09/2026 · requiere haber cursado en el 1er cuatrimestre, presentado el trabajo integral grupal y rendido los parciales",coms:[
+ ["11cc","Docentes de la cátedra","Ju 17:30-19:30","Virtual · hay que matricularse en el aula"]]},
+{i:"x435",c:"435",n:"Decisiones Financieras de Corto Plazo",y:"especial",car:"LA",
+ nota:"Inicio 07/09/2026 · requisitos: ver campus virtual",coms:[
+ ["11cc","Docentes de la cátedra","Lu 17:30-19:30","Virtual"]]},
+{i:"x535",c:"535",n:"Decisiones Financieras de Largo Plazo",y:"especial",car:"LA",
+ nota:"Inicio 26/08/2026 · requiere haber cursado en el 1er cuatrimestre, aprobado el trabajo integral grupal y rendido los parciales",coms:[
+ ["11cc","Docentes de la cátedra","Lu 18:00-20:00|Mi 18:00-20:00","Modalidad híbrida · el inicio es virtual"]]},
+{i:"x460",c:"460",n:"Impuestos I",y:"especial",car:"CP",
+ nota:"Cupo mínimo 35 · máximo 65 · inicio a confirmar · requisitos: ver campus virtual",coms:[
+ ["11cc","Docentes de la cátedra","Ma 19:30-22:30|Vi 19:30-22:30"]]},
+{i:"x525",c:"525",n:"Impuestos II",y:"especial",car:"CP",
+ nota:"Inicio 28/08/2026 · requiere haber rendido los parciales o recuperatorios del 1er cuatrimestre",coms:[
+ ["6cc","Docentes de la cátedra","Vi 15:30-17:30"]]},
+
+/* ===================== TECNICATURA EN GESTIÓN UNIVERSITARIA ===================== */
+{i:"g001",c:"—",n:"Introducción a la problemática universitaria I",y:"1ro",car:"TGU",
+ nota:"Cohorte 2026 · el sitio no publica código",coms:[
+ ["11","A. Guardia · D. Baino","Ma 11:00-13:00|Ju 11:00-13:00"]]},
+{i:"g002",c:"—",n:"Elementos de economía y contabilidad",y:"1ro",car:"TGU",
+ nota:"Cohorte 2026 · el sitio no publica código",coms:[
+ ["11","J. M. Sasso · J. P. Parra","Ma 13:00-15:00|Ju 13:00-15:00"]]},
+{i:"g003",c:"—",n:"Sistemas de información",y:"1ro",car:"TGU",
+ nota:"Cohorte 2026 · el sitio no publica código",coms:[
+ ["11","C. Huergo · a designar","Ma 15:00-17:00|Ju 15:00-17:00"]]}
 ];
 
 /* ---------- utilidades ---------- */
@@ -1023,7 +1085,7 @@ const seleccionadas=()=>[...sel].map(([i,k])=>({x:IDX[i],c:IDX[i].coms.find(c=>c
       `<button class="carbtn" onclick="entrar('${k}')">
         <span class="ci" style="background:${v.c}">${k}</span>
         <span><span class="cn">${v.n}</span>
-        <span class="cs">${n} materias este cuatrimestre · ${anios} años con cursada</span></span>
+        <span class="cs">${n} materia${n===1?"":"s"} este cuatrimestre · ${anios} año${anios===1?"":"s"} con cursada</span></span>
         <span class="ch">›</span></button>`);
   });
 })();
